@@ -32,21 +32,24 @@ jobs:
           packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
       - name: Install dependencies
+        working-directory: wfh_approval_planner_android_source/wfh_planner_android
         run: npm install
 
       - name: Add Android platform
+        working-directory: wfh_approval_planner_android_source/wfh_planner_android
         run: npx cap add android
 
       - name: Sync web assets
+        working-directory: wfh_approval_planner_android_source/wfh_planner_android
         run: npx cap sync android
 
       - name: Build debug APK
-        working-directory: android
+        working-directory: wfh_approval_planner_android_source/wfh_planner_android/android
         run: ./gradlew assembleDebug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: wfh-planner-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: wfh_approval_planner_android_source/wfh_planner_android/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
