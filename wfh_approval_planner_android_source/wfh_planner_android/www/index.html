@@ -373,7 +373,7 @@ function haptic(kind='tap'){
    return entries.filter(x=>state.settings.alertMode==='all'||(state.settings.alertMode==='routine')||(state.settings.alertMode==='milestones'?false:true))
     .map(x=>{const [hour,minute]=String(state.settings[x.setting]||'06:15').split(':').map(Number);return {
       id:x.id,title:x.title,body:x.body,channelId:WFH_NOTIFICATION_CHANNEL,
-      schedule:{on:{hour,minute},allowWhileIdle:true},
+      schedule:{on:{hour,minute},repeats:true,allowWhileIdle:true},
       actionTypeId:x.url?'wfh-mantra-actions':undefined,
       extra:{url:x.url||null,kind:x.id===1101?'surya':x.id===1102?'ganesh':x.id===1103?'surya-evening':'work'},
       smallIcon:'ic_stat_icon_config_sample',iconColor:'#F97316',group:'wfh-daily',autoCancel:true,foreground:true
