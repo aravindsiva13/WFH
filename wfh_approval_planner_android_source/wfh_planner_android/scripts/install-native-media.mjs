@@ -124,7 +124,7 @@ if (fs.existsSync(stylesPath)) {
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/aarambh_brand</item>
         <item name="android:windowSplashScreenAnimationDuration">500</item>`;
     if (!appStyle.includes('windowSplashScreenBackground')) {
-      appStyle = appStyle.replace('</style>', splashItems + '\\n    </style>');
+      appStyle = appStyle.replace('</style>', splashItems + '\n    </style>');
       styles = styles.replace(styleMatch[0], appStyle);
       fs.writeFileSync(stylesPath, styles);
     }
