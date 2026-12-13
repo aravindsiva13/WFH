@@ -50,3 +50,7 @@ In Android Studio, wait for Gradle sync, then choose **Build > Build Bundle(s) /
 ## Release signing
 
 The workflow creates a **debug APK** for direct personal installation. For Play Store distribution or stable future updates, create a signed release build and securely retain the keystore. Do not lose the signing key or change the package ID for updates.
+
+### Build dependency mirror
+
+The GitHub Actions workflow adds Google's Maven Central mirror (https://maven-central.storage-download.googleapis.com/maven2/) before the standard Maven Central repository. This is a fallback for transient HTTP 429 rate limits from Maven Central during Gradle dependency resolution.
