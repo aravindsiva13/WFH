@@ -35,9 +35,17 @@ jobs:
         working-directory: wfh_approval_planner_android_source/wfh_planner_android
         run: npm install
 
+      - name: Build native bridge bundle
+        working-directory: wfh_approval_planner_android_source/wfh_planner_android
+        run: npm run build
+
       - name: Add Android platform
         working-directory: wfh_approval_planner_android_source/wfh_planner_android
         run: npx cap add android
+
+      - name: Patch Android notification permissions
+        working-directory: wfh_approval_planner_android_source/wfh_planner_android
+        run: npm run android:patch
 
       - name: Sync web assets
         working-directory: wfh_approval_planner_android_source/wfh_planner_android
