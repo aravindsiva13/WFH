@@ -232,8 +232,8 @@ input, select, textarea { max-width: 100%; }
     <div class="kicker">Daily focus</div><h1>Practice<span class="accent">.</span></h1><p class="sub">Use the routine consistently and mark each session when complete.</p>
     <div class="card">
      <div class="row"><h3>Morning · Sunrise</h3><span class="count-pill">108 + 11</span></div>
-     <div class="mantra"><div class="kicker">Surya–Budha</div><div class="mantra-text">Om Aim Sūrya-buddhavayam Namaḥ</div><div class="japa-controls"><span class="japa-count" id="count-sun">0 / 108</span><button class="btn" onclick="incrementJapa('sun',108,-1)" aria-label="Decrease Surya Budha count">−</button><button class="btn primary" onclick="incrementJapa('sun',108,1)">Count +</button><button class="btn" onclick="markTask('sun')">Mark complete</button></div></div>
-     <div class="mantra"><div class="kicker">Ganesh</div><div class="mantra-text">Om Gam Ganapataye Namah</div><div class="japa-controls"><span class="japa-count" id="count-ganesh">0 / 11</span><button class="btn" onclick="incrementJapa('ganesh',11,-1)" aria-label="Decrease Ganesh count">−</button><button class="btn primary" onclick="incrementJapa('ganesh',11,1)">Count +</button><button class="btn" onclick="markTask('ganesh')">Mark complete</button></div></div>
+     <div class="mantra"><div class="kicker">Surya–Budha</div><div class="mantra-text">Om Aim Sūrya-buddhavayam Namaḥ</div><div class="japa-controls"><span class="japa-count" id="count-sun">0 / 108</span><button class="btn" onclick="incrementJapa('sun',108,-1)" aria-label="Decrease Surya Budha count">−</button><button class="btn primary" onclick="incrementJapa('sun',108,1)">Count +</button><button class="btn" onclick="markTask('sun')">Mark complete</button><button class="btn ghost" onclick="listenMantra('surya')">▶ Listen</button></div></div>
+     <div class="mantra"><div class="kicker">Ganesh</div><div class="mantra-text">Om Gam Ganapataye Namah</div><div class="japa-controls"><span class="japa-count" id="count-ganesh">0 / 11</span><button class="btn" onclick="incrementJapa('ganesh',11,-1)" aria-label="Decrease Ganesh count">−</button><button class="btn primary" onclick="incrementJapa('ganesh',11,1)">Count +</button><button class="btn" onclick="markTask('ganesh')">Mark complete</button><button class="btn ghost" onclick="listenMantra('ganesh')">▶ Listen</button></div></div>
      <div class="row" style="margin-top:16px"><h3>Evening · Optional</h3><span class="count-pill">11 reps</span></div>
      <div class="mantra"><div class="mantra-text">Om Aim Sūrya-buddhavayam Namaḥ</div><div class="japa-controls"><span class="japa-count" id="count-evening">0 / 11</span><button class="btn" onclick="incrementJapa('evening',11,-1)" aria-label="Decrease evening count">−</button><button class="btn primary" onclick="incrementJapa('evening',11,1)">Count +</button><button class="btn" onclick="markTask('evening')">Mark complete</button></div></div>
     </div>
@@ -251,7 +251,7 @@ input, select, textarea { max-width: 100%; }
      <div class="field"><label for="workTime">Workday review</label><input id="workTime" type="time" value="18:00"></div>
      <div class="field"><label for="alertMode">Reminder schedule</label><select id="alertMode"><option value="all">Daily routine + milestone alerts</option><option value="routine">Daily routine only</option><option value="milestones">Milestone alerts only</option></select></div>
      <div class="row" style="flex-wrap:wrap"><button class="btn primary" id="saveReminders">Save reminder settings</button><button class="btn" id="allowNotifications">Allow notifications</button></div>
-     <p class="tiny" id="notificationInfo" style="margin:12px 0 0">Browser reminders run while this page is open. Background alerts are not guaranteed when the browser is closed.</p>
+     <p class="tiny" id="notificationInfo" style="margin:12px 0 0">Enable Android notifications to schedule daily reminders that can arrive while the app is closed.</p><p class="tiny" id="nativeNotificationStatus" aria-live="polite">Native notification setup has not been checked yet.</p><button class="btn" id="testNotification" type="button">Send test notification</button>
     </div>
     <div class="card">
      <div class="section-head" style="margin-top:0"><h2>Preferences</h2></div>
@@ -288,6 +288,8 @@ input, select, textarea { max-width: 100%; }
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="modal-backdrop" id="modal"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="sheet-top"></div><div class="row"><h2 id="modalTitle">Reminder</h2><button class="icon-btn" id="closeModal" aria-label="Close">×</button></div><p class="sub" id="modalBody"></p><div class="row"><button class="btn" id="modalSnooze">Snooze 10 min</button><button class="btn primary" id="modalDone">Done</button></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js" defer></script>
+<script src="capacitor.js"></script>
+<script src="native-bridge.bundle.js"></script>
 <script>
 (()=>{
  const KEY='zivaaq-wfh-planner-v1';
@@ -325,8 +327,8 @@ function haptic(kind='tap'){
  window.incrementJapa=(id,goal,delta)=>{const key=taskKey(id),next=Math.max(0,Math.min(goal,Number(state.counters[key]||0)+delta));state.counters[key]=next;if(next>=goal)state.tasks[key]=true;persist();updateTaskUI();haptic(delta>0?'select':'tap');if(next>=goal)toast('Target completed. Practice marked complete.')};
  function updateStats(){const now=new Date(),target=new Date(2027,0,6,9,30);$('#daysLeft').textContent=Math.max(0,Math.ceil((target-now)/86400000));$('#todayLabel').textContent=now.toLocaleDateString('en-IN',{day:'2-digit',month:'short'});let streak=0,d=new Date(now);while(streak<366){const count=['sun','ganesh','delivery','win'].filter(id=>state.tasks[taskKey(id,localDate(d))]).length;if(count<3)break;streak++;d.setDate(d.getDate()-1)}$('#streak').textContent=streak}
  function loadSettings(){for(const id of ['morningTime','ganeshTime','eveningTime','workTime','alertMode'])$('#'+id).value=state.settings[id];$('#requestStatus').value=state.proposal.status;$('#proposalDays').value=state.proposal.days;$('#proposalStart').value=state.proposal.start;$('#proposalAvailability').value=state.proposal.availability;$('#proposalDeliverables').value=state.proposal.deliverables;$('#motionToggle').checked=state.settings.motion;$('#soundToggle').checked=state.settings.sound;$('#hapticsToggle').checked=state.settings.haptics!==false;setTheme();updatePermission()}
- function updatePermission(){const p=('Notification'in window)?Notification.permission:'unsupported';$('#permissionState').textContent=p==='granted'?'Enabled':p==='denied'?'Blocked':'Not enabled';$('#notificationInfo').textContent=p==='granted'?'Notifications are enabled. Keep this page open for scheduled reminders.':p==='denied'?'Notifications are blocked by the browser. Change site permissions to enable them.':'Allow browser notifications to receive reminders while this page is open.'}
- $('#saveReminders').onclick=()=>{for(const id of ['morningTime','ganeshTime','eveningTime','workTime','alertMode'])state.settings[id]=$('#'+id).value;persist();scheduleLoop();toast('Reminder settings saved.')};
+ function updatePermission(){if(window.WFHNative?.isNative){$('#permissionState').textContent='Android notifications';$('#notificationInfo').textContent='Native Android alarms are used in the installed APK. Grant Notifications and Alarms & reminders permissions for reliable delivery.';return}const p=('Notification'in window)?Notification.permission:'unsupported';$('#permissionState').textContent=p==='granted'?'Enabled':p==='denied'?'Blocked':'Not enabled';$('#notificationInfo').textContent=p==='granted'?'Browser notifications are enabled. Keep this page open for timed browser reminders.':p==='denied'?'Notifications are blocked by the browser. Change site permissions to enable them.':'Allow browser notifications to receive reminders while this page is open.'}
+ $('#saveReminders').onclick=async()=>{for(const id of ['morningTime','ganeshTime','eveningTime','workTime','alertMode'])state.settings[id]=$('#'+id).value;persist();scheduleLoop();if(window.WFHNative?.isNative){try{await scheduleNativeReminders();toast('Reminder settings saved and Android alarms refreshed.')}catch(e){toast('Settings saved, but Android alarms could not be refreshed. Enable notifications first.')}}else toast('Reminder settings saved. Browser reminders require the page to stay open.')};
  
  const proposalFields=['requestStatus','proposalDays','proposalStart','proposalAvailability','proposalDeliverables'];
  proposalFields.forEach(id=>$('#'+id).addEventListener('change',()=>{const map={requestStatus:'status',proposalDays:'days',proposalStart:'start',proposalAvailability:'availability',proposalDeliverables:'deliverables'};state.proposal[map[id]]=$('#'+id).value;persist()}));
@@ -346,8 +348,101 @@ function haptic(kind='tap'){
  $('#motionToggle').onchange=e=>{state.settings.motion=e.target.checked;persist()};
  $('#soundToggle').onchange=e=>{state.settings.sound=e.target.checked;persist()};
  $('#hapticsToggle').onchange=e=>{state.settings.haptics=e.target.checked;persist();haptic('select')};
- async function requestPermission(){if(!('Notification'in window)){toast('This browser does not support notifications.');return}const p=await Notification.requestPermission();updatePermission();if(p==='granted'){notify('WFH planner enabled','Your reminders are ready.');toast('Notifications enabled.')}else toast('Notification permission was not granted.')}
+ 
+ const WFH_NOTIFICATION_CHANNEL='wfh-reminders-v2';
+ const WFH_REMINDER_IDS=[1101,1102,1103,1104];
+ const WFH_MANTRA_URLS={surya:"https://youtu.be/mI5MzyG5Nvg",ganesh:"https://youtu.be/n36MrlKVIG8"};
+ window.listenMantra=async function(kind){
+   const url=WFH_MANTRA_URLS[kind];
+   if(!url)return;
+   try{if(window.WFHNative?.openUrl)await window.WFHNative.openUrl(url);else window.open(url,'_blank','noopener')}
+   catch(e){window.open(url,'_blank','noopener')}
+ };
+ async function prepareNativeNotificationChannel(){
+   const L=window.WFHNative.LocalNotifications;
+   await L.createChannel({id:WFH_NOTIFICATION_CHANNEL,name:'Daily mantra and routine reminders',description:'Scheduled Surya, Ganesh and daily planning alerts.',importance:5,vibration:true,lights:true,lightColor:'#F97316'});
+   await L.registerActionTypes({types:[{id:'wfh-mantra-actions',actions:[{id:'listen',title:'Listen now',foreground:true},{id:'open-planner',title:'Open planner',foreground:true}]}]});
+ }
+ function buildDailyNativeNotifications(){
+   const entries=[
+    {id:1101,setting:'morningTime',title:'Surya mantra · Morning practice',body:'108 repetitions. Tap “Listen now” to play your Surya mantra.',url:WFH_MANTRA_URLS.surya},
+    {id:1102,setting:'ganeshTime',title:'Ganesh mantra · Daily practice',body:'11 repetitions. Tap “Listen now” to play your Ganesh mantra.',url:WFH_MANTRA_URLS.ganesh},
+    {id:1103,setting:'eveningTime',title:'Evening mantra practice',body:'Your optional Surya mantra session is ready. Tap “Listen now” to listen.',url:WFH_MANTRA_URLS.surya},
+    {id:1104,setting:'workTime',title:'WFH Planner · Workday review',body:'Review your delivery, update progress and record one work win.',url:null}
+   ];
+   return entries.filter(x=>state.settings.alertMode==='all'||(state.settings.alertMode==='routine')||(state.settings.alertMode==='milestones'?false:true))
+    .map(x=>{const [hour,minute]=String(state.settings[x.setting]||'06:15').split(':').map(Number);return {
+      id:x.id,title:x.title,body:x.body,channelId:WFH_NOTIFICATION_CHANNEL,
+      schedule:{on:{hour,minute},allowWhileIdle:true},
+      actionTypeId:x.url?'wfh-mantra-actions':undefined,
+      extra:{url:x.url||null,kind:x.id===1101?'surya':x.id===1102?'ganesh':x.id===1103?'surya-evening':'work'},
+      smallIcon:'ic_stat_icon_config_sample',iconColor:'#F97316',group:'wfh-daily',autoCancel:true,foreground:true
+    }});
+ }
+ async function scheduleNativeReminders(){
+   if(!window.WFHNative?.isNative)return;
+   const L=window.WFHNative.LocalNotifications;
+   const enabled=await L.areEnabled();
+   if(!enabled.value)throw new Error('Android notifications are disabled.');
+   await prepareNativeNotificationChannel();
+   await L.cancel({notifications:WFH_REMINDER_IDS.map(id=>({id}))});
+   const notifications=buildDailyNativeNotifications();
+   const result=await L.schedule({notifications});
+   const pending=await L.getPending();
+   $('#nativeNotificationStatus').textContent=notifications.length+' daily Android reminders scheduled ('+pending.notifications.length+' pending total).';
+   if(result.warning)$('#nativeNotificationStatus').textContent+=' Android did not grant exact alarm access; timing may be delayed.';
+   return result;
+ }
+ async function openNotificationMantra(notification){
+   const url=notification?.extra?.url;
+   if(url&&window.WFHNative?.openUrl)await window.WFHNative.openUrl(url);
+ }
+ if(window.WFHNative?.isNative){
+   const L=window.WFHNative.LocalNotifications;
+   L.addListener('localNotificationActionPerformed',async event=>{
+     const action=event.actionId||'tap';
+     if(action==='listen'||action==='tap')await openNotificationMantra(event.notification);
+   });
+   L.addListener('localNotificationReceived',event=>{
+     const kind=event.extra?.kind||'';
+     if(kind)$('#nativeNotificationStatus').textContent='Last reminder delivered: '+(event.title||kind);
+   });
+   window.addEventListener('focus',()=>{scheduleNativeReminders().catch(e=>console.warn(e))});
+ }
+
+async function requestPermission(){
+  if(window.WFHNative?.isNative){
+    try{
+      const L=window.WFHNative.LocalNotifications;
+      let permission=await L.checkPermissions();
+      if(permission.display!=='granted') permission=await L.requestPermissions();
+      if(permission.display!=='granted'){toast('Allow notifications for WFH Planner in Android settings.');$('#nativeNotificationStatus').textContent='Notification permission is not granted.';return}
+      await prepareNativeNotificationChannel();
+      const exact=await L.checkExactNotificationSetting();
+      if(exact.exact_alarm!=='granted'){
+        $('#nativeNotificationStatus').textContent='Android needs Alarms & reminders permission for on-time alerts. Enable it, then return to the app.';
+        await L.changeExactNotificationSetting();
+        return;
+      }
+      await scheduleNativeReminders();
+      $('#nativeNotificationStatus').textContent='Daily Android reminders are scheduled. They can arrive while the app is closed.';
+      updatePermission();
+      await L.schedule({notifications:[{id:19001,title:'WFH Planner notifications enabled',body:'Your daily Surya and Ganesh mantra reminders are active.',schedule:{at:new Date(Date.now()+3500)},channelId:WFH_NOTIFICATION_CHANNEL,smallIcon:'ic_stat_icon_config_sample',iconColor:'#F97316',foreground:true}]});
+      toast('Android reminders scheduled.');
+    }catch(e){
+      console.error('Native notification setup failed',e);
+      $('#nativeNotificationStatus').textContent='Setup failed: '+(e?.message||'Unknown notification error');
+      toast('Could not schedule Android notifications. Check app permissions.');
+    }
+    return;
+  }
+  if(!('Notification'in window)){toast('Notifications are not supported in this browser.');return}
+  const p=await Notification.requestPermission();updatePermission();
+  if(p==='granted'){notify('WFH planner enabled','Browser notifications are enabled. Keep this page open for timed reminders.');toast('Browser notifications enabled.')}
+  else toast('Notification permission was not granted.');
+}
  $('#allowNotifications').onclick=requestPermission;$('#quickNotify').onclick=requestPermission;
+ $('#testNotification').onclick=async()=>{if(window.WFHNative?.isNative){try{await prepareNativeNotificationChannel();await window.WFHNative.LocalNotifications.schedule({notifications:[{id:19002,title:'WFH Planner test alert',body:'If you can see and hear this, Android notifications are working.',schedule:{at:new Date(Date.now()+2500)},channelId:WFH_NOTIFICATION_CHANNEL,smallIcon:'ic_stat_icon_config_sample',iconColor:'#F97316',foreground:true}]});toast('Test alert scheduled for a few seconds from now.')}catch(e){toast('Test alert failed: '+(e?.message||'Check permissions.'))}}else{notify('WFH Planner test alert','Browser alert test. Keep this page open.')}};
  let audioCtx=null,audioReady=false;
  function unlockAudio(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audioCtx=audioCtx||new C();if(audioCtx.state==='suspended')audioCtx.resume();audioReady=true}catch(e){}}
  document.addEventListener('pointerdown',unlockAudio,{once:true});document.addEventListener('keydown',unlockAudio,{once:true});
@@ -394,7 +489,7 @@ function haptic(kind='tap'){
  if('serviceWorker' in navigator && location.protocol.startsWith('http')){navigator.serviceWorker.register('./sw.js').then(()=>{$('#pwaStatus').textContent='Offline app shell enabled. Background alerts still require a configured push service.'}).catch(()=>{$('#pwaStatus').textContent='Offline installation could not be enabled on this host.'})}
 
  if(location.hash&&$('#screen-'+location.hash.slice(1)))openScreen(location.hash.slice(1),{fromPop:true});else history.replaceState({screen:'today'},'','#today');
- loadSettings();updateTaskUI();updateStats();renderWins();scheduleLoop();setInterval(updateStats,30000);
+ loadSettings();updateTaskUI();updateStats();renderWins();scheduleLoop();if(window.WFHNative?.isNative){prepareNativeNotificationChannel().then(()=>scheduleNativeReminders()).catch(e=>console.warn('Native reminders awaiting permission',e));}setInterval(updateStats,30000);
 })();
 </script>
 </body>
