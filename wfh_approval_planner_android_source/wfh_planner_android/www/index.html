@@ -377,9 +377,9 @@ function haptic(kind='tap'){
  window.markTask=id=>{state.tasks[taskKey(id)]=true;persist();updateTaskUI();haptic('success');toast('Practice marked complete.')};
  window.incrementJapa=(id,goal,delta)=>{const key=taskKey(id),next=Math.max(0,Math.min(goal,Number(state.counters[key]||0)+delta));state.counters[key]=next;if(next>=goal)state.tasks[key]=true;persist();updateTaskUI();haptic(delta>0?'select':'tap');if(next>=goal)toast('Target completed. Practice marked complete.')};
  function updateStats(){const now=new Date(),target=new Date(2027,0,6,9,30);$('#daysLeft').textContent=Math.max(0,Math.ceil((target-now)/86400000));$('#todayLabel').textContent=now.toLocaleDateString('en-IN',{day:'2-digit',month:'short'});let streak=0,d=new Date(now);while(streak<366){const count=['sun','ganesh','delivery','win'].filter(id=>state.tasks[taskKey(id,localDate(d))]).length;if(count<3)break;streak++;d.setDate(d.getDate()-1)}$('#streak').textContent=streak}
- function loadSettings(){for(const id of ['morningTime','ganeshTime','eveningTime','workTime','alertMode'])$('#'+id).value=state.settings[id];$('#requestStatus').value=state.proposal.status;$('#proposalDays').value=state.proposal.days;$('#proposalStart').value=state.proposal.start;$('#proposalAvailability').value=state.proposal.availability;$('#proposalDeliverables').value=state.proposal.deliverables;$('#motionToggle').checked=state.settings.motion;$('#soundToggle').checked=state.settings.sound;$('#hapticsToggle').checked=state.settings.haptics!==false;setTheme();updatePermission()}
+ function loadSettings(){for(const id of ['wakeTime','morningTime','ganeshTime','eveningTime','workTime','alertMode'])$('#'+id).value=state.settings[id];$('#snoozeLimit').value=String(state.settings.snoozeLimit??2);$('#requestStatus').value=state.proposal.status;$('#proposalDays').value=state.proposal.days;$('#proposalStart').value=state.proposal.start;$('#proposalAvailability').value=state.proposal.availability;$('#proposalDeliverables').value=state.proposal.deliverables;$('#motionToggle').checked=state.settings.motion;$('#soundToggle').checked=state.settings.sound;$('#hapticsToggle').checked=state.settings.haptics!==false;setTheme();updatePermission()}
  function updatePermission(){if(window.WFHNative?.isNative){$('#permissionState').textContent='Android notifications';$('#notificationInfo').textContent='Native Android alarms are used in the installed APK. Grant Notifications and Alarms & reminders permissions for reliable delivery.';return}const p=('Notification'in window)?Notification.permission:'unsupported';$('#permissionState').textContent=p==='granted'?'Enabled':p==='denied'?'Blocked':'Not enabled';$('#notificationInfo').textContent=p==='granted'?'Browser notifications are enabled. Keep this page open for timed browser reminders.':p==='denied'?'Notifications are blocked by the browser. Change site permissions to enable them.':'Allow browser notifications to receive reminders while this page is open.'}
- $('#saveReminders').onclick=async()=>{for(const id of ['morningTime','ganeshTime','eveningTime','workTime','alertMode'])state.settings[id]=$('#'+id).value;persist();scheduleLoop();if(window.WFHNative?.isNative){try{await scheduleNativeReminders();toast('Reminder settings saved and Android alarms refreshed.')}catch(e){toast('Settings saved, but Android alarms could not be refreshed. Enable notifications first.')}}else toast('Reminder settings saved. Browser reminders require the page to stay open.')};
+ $('#saveReminders').onclick=async()=>{for(const id of ['wakeTime','morningTime','ganeshTime','eveningTime','workTime','alertMode'])state.settings[id]=$('#'+id).value;state.settings.snoozeLimit=Number($('#snoozeLimit').value);persist();scheduleLoop();if(window.WFHNative?.isNative){try{await scheduleNativeReminders();toast('Reminder settings saved and Android alarms refreshed.')}catch(e){toast('Settings saved, but Android alarms could not be refreshed. Enable notifications first.')}}else toast('Reminder settings saved. Browser reminders require the page to stay open.')};
  
  const proposalFields=['requestStatus','proposalDays','proposalStart','proposalAvailability','proposalDeliverables'];
  proposalFields.forEach(id=>$('#'+id).addEventListener('change',()=>{const map={requestStatus:'status',proposalDays:'days',proposalStart:'start',proposalAvailability:'availability',proposalDeliverables:'deliverables'};state.proposal[map[id]]=$('#'+id).value;persist()}));
@@ -430,23 +430,7 @@ function haptic(kind='tap'){
    await L.createChannel({id:WFH_NOTIFICATION_CHANNEL,name:'Daily mantra and routine reminders',description:'Scheduled Surya, Ganesh and daily planning alerts.',importance:5,vibration:true,lights:true,lightColor:'#F97316'});
    await L.registerActionTypes({types:[{id:'wfh-mantra-actions',actions:[{id:'listen',title:'Listen now',foreground:true},{id:'snooze',title:'Snooze 5 min',foreground:true},{id:'done',title:'Dismiss',foreground:true}]},{id:'wfh-alarm-actions',actions:[{id:'snooze',title:'Snooze 5 min',foreground:true},{id:'done',title:'Dismiss',foreground:true}]}]});
  }
- function buildDailyNativeNotifications(){
-   const entries=[];
-    {id:1101,setting:'morningTime',title:'Surya mantra · Morning practice',body:'108 repetitions. Tap “Listen now” to play your Surya mantra.',url:WFH_MANTRA_URLS.surya},
-    {id:1102,setting:'ganeshTime',title:'Ganesh mantra · Daily practice',body:'11 repetitions. Tap “Listen now” to play your Ganesh mantra.',url:WFH_MANTRA_URLS.ganesh},
-    {id:1103,setting:'eveningTime',title:'Evening mantra practice',body:'Your optional Surya mantra session is ready. Tap “Listen now” to listen.',url:WFH_MANTRA_URLS.surya},
-    {id:1104,setting:'workTime',title:'WFH Planner · Workday review',body:'Review your delivery, update progress and record one work win.',url:null}
-   ];
-   return entries.filter(x=>state.settings.alertMode!=='milestones')
-    .map(x=>{const [hour,minute]=String(state.settings[x.setting]||'06:15').split(':').map(Number);return {
-      id:x.id,title:x.title,body:x.body,channelId:WFH_NOTIFICATION_CHANNEL,
-      schedule:{on:{hour,minute},repeats:true,allowWhileIdle:true},
-      actionTypeId:x.url?'wfh-mantra-actions':'wfh-alarm-actions',
-      extra:{url:x.url||null,kind:x.id===1101?'surya':x.id===1102?'ganesh':x.id===1103?'surya-evening':'work'},
-      smallIcon:'ic_stat_icon_config_sample',iconColor:'#F97316',group:'wfh-daily',autoCancel:true,foreground:true
-    }});
- }
- async function scheduleNativeReminders(){
+ function buildDailyNativeNotifications(){ return []; }\n async function scheduleNativeReminders(){
    if(!window.WFHNative?.isNative)return;
    const L=window.WFHNative.LocalNotifications;
    const enabled=await L.areEnabled();
