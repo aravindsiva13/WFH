@@ -133,10 +133,16 @@ if (fs.existsSync(stylesPath)) {
   }
 }
 
-if (xml.includes('android:label="WFH Approval Planner"')) {
-  xml = xml.replace('android:label="WFH Approval Planner"', 'android:label="Aarambh"');
+// Update existing attributes instead of adding duplicates (duplicate android:icon
+// attributes make AndroidManifest.xml invalid XML).
+if (/android:label="[^"]*"/.test(xml)) {
+  xml = xml.replace(/android:label="[^"]*"/, 'android:label="Aarambh"');
+} else {
+  xml = xml.replace('<application', '<application android:label="Aarambh"');
 }
-if (!xml.includes('android:icon="@drawable/aarambh_brand"')) {
+if (/android:icon="[^"]*"/.test(xml)) {
+  xml = xml.replace(/android:icon="[^"]*"/, 'android:icon="@drawable/aarambh_brand"');
+} else {
   xml = xml.replace('<application', '<application android:icon="@drawable/aarambh_brand"');
 }
 fs.writeFileSync(manifestPath, xml);
