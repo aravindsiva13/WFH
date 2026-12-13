@@ -442,7 +442,7 @@ function haptic(kind='tap'){
  window.listenMantra=async function(kind){const url=WFH_MANTRA_URLS[kind];if(!url){toast('Track is not configured.');return}const status=$('#nowPlaying');if(status)status.textContent='Loading '+(kind==='ganesh'?'Ganesh':'Surya')+' mantra…';try{if(window.WFHNative?.Media?.play){await window.WFHNative.Media.play({track:kind,loop:state.settings.audioLoop===true});if(status)status.textContent=(kind==='ganesh'?'Ganesh':'Surya')+' mantra · Playing';toast('Mantra playback started.');return}if(window.WFHNative?.openUrl){await window.WFHNative.openUrl(url);if(status)status.textContent='Opened mantra link';return}window.open(url,'_blank','noopener');if(status)status.textContent='Opened mantra link'}catch(e){console.error('Mantra playback failed',e);if(status)status.textContent='Playback unavailable · '+(e?.message||'Native player error');toast('Audio player error: '+(e?.message||'Unable to start playback'))}};
  async function prepareNativeNotificationChannel(){
    const L=window.WFHNative.LocalNotifications;
-   await L.createChannel({id:WFH_NOTIFICATION_CHANNEL,name:'Daily mantra and routine reminders',description:'Scheduled Surya, Ganesh and daily planning alerts.',importance:5,vibration:true,lights:true,lightColor:'#F97316'});
+   await L.createChannel({id:WFH_NOTIFICATION_CHANNEL,name:'Daily mantra and routine reminders',description:'Scheduled Surya, Ganesh and daily planning alerts.',importance:5,vibration:true,lights:true,lightColor:'#E31837'});
    await L.registerActionTypes({types:[{id:'wfh-mantra-actions',actions:[{id:'listen',title:'Listen now',foreground:true},{id:'snooze',title:'Snooze 5 min',foreground:true},{id:'done',title:'Dismiss',foreground:true}]},{id:'wfh-alarm-actions',actions:[{id:'snooze',title:'Snooze 5 min',foreground:true},{id:'done',title:'Dismiss',foreground:true}]}]});
  }
  function buildDailyNativeNotifications(){ return []; }
@@ -453,7 +453,7 @@ function haptic(kind='tap'){
    if(!enabled.value)throw new Error('Android notifications are disabled.');
    await prepareNativeNotificationChannel();
    await L.cancel({notifications:[...WFH_REMINDER_IDS,...Array.from({length:100},(_,i)=>1200+i)].map(id=>({id}))});
-   const notifications=buildDailyNativeNotifications(); const routineNotifications=(state.routines||[]).filter(x=>x.enabled).map((x,i)=>{const [hour,minute]=x.time.split(':').map(Number);const url=x.id==='surya'?'https://youtu.be/mI5MzyG5Nvg':x.id==='ganesh'?'https://youtu.be/n36MrlKVIG8':null;return {id:1200+i,title:x.title,body:x.id==='wake'?'It is 5:00 AM. Get up, hydrate and begin your day.':x.id==='surya'?'108 repetitions · Start your Surya practice.':x.id==='ganesh'?'11 repetitions · Start your Ganesh practice.':'Review today and prepare tomorrow.',channelId:WFH_NOTIFICATION_CHANNEL,schedule:{on:{hour,minute},repeats:true,allowWhileIdle:true},actionTypeId:url?'wfh-mantra-actions':'wfh-alarm-actions',extra:{routineId:x.id,url,kind:x.id},smallIcon:'ic_stat_icon_config_sample',iconColor:'#F97316',group:'wfh-daily',autoCancel:true};});
+   const notifications=buildDailyNativeNotifications(); const routineNotifications=(state.routines||[]).filter(x=>x.enabled).map((x,i)=>{const [hour,minute]=x.time.split(':').map(Number);const url=x.id==='surya'?'https://youtu.be/mI5MzyG5Nvg':x.id==='ganesh'?'https://youtu.be/n36MrlKVIG8':null;return {id:1200+i,title:x.title,body:x.id==='wake'?'It is 5:00 AM. Get up, hydrate and begin your day.':x.id==='surya'?'108 repetitions · Start your Surya practice.':x.id==='ganesh'?'11 repetitions · Start your Ganesh practice.':'Review today and prepare tomorrow.',channelId:WFH_NOTIFICATION_CHANNEL,schedule:{on:{hour,minute},repeats:true,allowWhileIdle:true},actionTypeId:url?'wfh-mantra-actions':'wfh-alarm-actions',extra:{routineId:x.id,url,kind:x.id},smallIcon:'ic_stat_icon_config_sample',iconColor:'#E31837',group:'wfh-daily',autoCancel:true};});
    const result=await L.schedule({notifications:[...notifications,...routineNotifications]});
    const pending=await L.getPending();
    $('#nativeNotificationStatus').textContent=notifications.length+' daily Android reminders scheduled ('+pending.notifications.length+' pending total).';
@@ -468,7 +468,7 @@ function haptic(kind='tap'){
    const L=window.WFHNative.LocalNotifications;
    L.addListener('localNotificationActionPerformed',async event=>{
      const action=event.actionId||'tap';
-     if(action==='listen'||action==='tap')await openNotificationMantra(event.notification); if(action==='snooze'){const n=event.notification||{},key='snooze:'+localDate()+':'+(n.id||'alarm'),used=Number(state.fired[key]||0),limit=Number(state.settings.snoozeLimit??2);if(used>=limit){toast('Snooze limit reached.');return;}state.fired[key]=used+1;persist();await L.schedule({notifications:[{id:19100+(Number(n.id)||0),title:n.title||'WFH Planner alarm',body:'Snoozed reminder · time to begin.',schedule:{at:new Date(Date.now()+5*60*1000)},channelId:WFH_NOTIFICATION_CHANNEL,smallIcon:'ic_stat_icon_config_sample',iconColor:'#F97316'}]});}
+     if(action==='listen'||action==='tap')await openNotificationMantra(event.notification); if(action==='snooze'){const n=event.notification||{},key='snooze:'+localDate()+':'+(n.id||'alarm'),used=Number(state.fired[key]||0),limit=Number(state.settings.snoozeLimit??2);if(used>=limit){toast('Snooze limit reached.');return;}state.fired[key]=used+1;persist();await L.schedule({notifications:[{id:19100+(Number(n.id)||0),title:n.title||'WFH Planner alarm',body:'Snoozed reminder · time to begin.',schedule:{at:new Date(Date.now()+5*60*1000)},channelId:WFH_NOTIFICATION_CHANNEL,smallIcon:'ic_stat_icon_config_sample',iconColor:'#E31837'}]});}
    });
    L.addListener('localNotificationReceived',event=>{
      const kind=event.extra?.kind||'';
@@ -494,7 +494,7 @@ async function requestPermission(){
       await scheduleNativeReminders();
       $('#nativeNotificationStatus').textContent='Daily Android reminders are scheduled. They can arrive while the app is closed.';
       updatePermission();
-      await L.schedule({notifications:[{id:19001,title:'WFH Planner notifications enabled',body:'Your daily Surya and Ganesh mantra reminders are active.',schedule:{at:new Date(Date.now()+3500)},channelId:WFH_NOTIFICATION_CHANNEL,smallIcon:'ic_stat_icon_config_sample',iconColor:'#F97316',foreground:true}]});
+      await L.schedule({notifications:[{id:19001,title:'WFH Planner notifications enabled',body:'Your daily Surya and Ganesh mantra reminders are active.',schedule:{at:new Date(Date.now()+3500)},channelId:WFH_NOTIFICATION_CHANNEL,smallIcon:'ic_stat_icon_config_sample',iconColor:'#E31837',foreground:true}]});
       toast('Android reminders scheduled.');
     }catch(e){
       console.error('Native notification setup failed',e);
@@ -509,7 +509,7 @@ async function requestPermission(){
   else toast('Notification permission was not granted.');
 }
  $('#allowNotifications').onclick=requestPermission;$('#quickNotify').onclick=requestPermission;
- $('#testNotification').onclick=async()=>{if(window.WFHNative?.isNative){try{await prepareNativeNotificationChannel();await window.WFHNative.LocalNotifications.schedule({notifications:[{id:19002,title:'WFH Planner test alert',body:'If you can see and hear this, Android notifications are working.',schedule:{at:new Date(Date.now()+2500)},channelId:WFH_NOTIFICATION_CHANNEL,smallIcon:'ic_stat_icon_config_sample',iconColor:'#F97316',foreground:true}]});toast('Test alert scheduled for a few seconds from now.')}catch(e){toast('Test alert failed: '+(e?.message||'Check permissions.'))}}else{notify('WFH Planner test alert','Browser alert test. Keep this page open.')}};
+ $('#testNotification').onclick=async()=>{if(window.WFHNative?.isNative){try{await prepareNativeNotificationChannel();await window.WFHNative.LocalNotifications.schedule({notifications:[{id:19002,title:'WFH Planner test alert',body:'If you can see and hear this, Android notifications are working.',schedule:{at:new Date(Date.now()+2500)},channelId:WFH_NOTIFICATION_CHANNEL,smallIcon:'ic_stat_icon_config_sample',iconColor:'#E31837',foreground:true}]});toast('Test alert scheduled for a few seconds from now.')}catch(e){toast('Test alert failed: '+(e?.message||'Check permissions.'))}}else{notify('WFH Planner test alert','Browser alert test. Keep this page open.')}};
  let audioCtx=null,audioReady=false;
  function unlockAudio(){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audioCtx=audioCtx||new C();if(audioCtx.state==='suspended')audioCtx.resume();audioReady=true}catch(e){}}
  document.addEventListener('pointerdown',unlockAudio,{once:true});document.addEventListener('keydown',unlockAudio,{once:true});
