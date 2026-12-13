@@ -10,6 +10,7 @@ fs.mkdirSync(raw, { recursive: true });
 
 const plugin = `package com.zivaaq.wfhplanner;
 import android.content.ComponentName;
+import android.os.Looper;
 import androidx.media3.common.MediaItem;
 import androidx.media3.common.Player;
 import androidx.media3.datasource.RawResourceDataSource;
@@ -22,7 +23,7 @@ import com.google.common.util.concurrent.ListenableFuture;
 public class WFHMediaPlugin extends Plugin {
  private ListenableFuture<MediaController> future;
  private void withController(PluginCall call, java.util.function.Consumer<MediaController> action) {
-  if(future==null) future=new MediaController.Builder(getContext(),new SessionToken(getContext(),new ComponentName(getContext(),WFHPlaybackService.class))).buildAsync();
+  if(future==null) future=new MediaController.Builder(getContext(),new SessionToken(getContext(),new ComponentName(getContext(),WFHPlaybackService.class))).setApplicationLooper(Looper.getMainLooper()).buildAsync();
   future.addListener(()->{try{action.accept(future.get());}catch(Exception e){call.reject("Media player unavailable: "+e.getMessage());}},getActivity().getMainExecutor());
  }
  @PluginMethod public void play(PluginCall call){String track=call.getString("track","surya");boolean loop=call.getBoolean("loop",false);int res="ganesh".equals(track)?R.raw.ganesh_mantra:R.raw.surya_mantra;withController(call,p->{p.setMediaItem(MediaItem.fromUri(RawResourceDataSource.buildRawResourceUri(res)));p.setRepeatMode(loop?Player.REPEAT_MODE_ONE:Player.REPEAT_MODE_OFF);p.prepare();p.play();JSObject result=new JSObject();result.put("playing",true);result.put("track",track);call.resolve(result);});}
