@@ -107,7 +107,7 @@ const aarambhVector = `<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="256" android:viewportHeight="256">
     <path android:fillColor="#000000" android:pathData="M0,0h256v256h-256z"/>
-    <path android:fillColor="#E31837" android:pathData="M89,116a39,39 0,1 1,78 0z M18,139 Q128,93 238,139 Q128,113 18,139z"/>
+    <path android:fillColor="#E31837" android:pathData="M89,116a39,39 0,0 1,78 0z M18,139 Q128,93 238,139 Q128,113 18,139z"/>
     <path android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M128,20L128,55 M76,42L93,71 M180,42L163,71 M42,83L77,96 M214,83L179,96 M19,119L54,119 M237,119L202,119"/>
     <path android:fillColor="#FFFFFF" android:pathData="M80,220 C97,202 127,191 146,177 C158,168 157,160 139,156 C127,153 122,148 129,142 C137,135 152,132 169,129 C137,130 109,136 97,146 C87,155 93,163 111,168 C123,172 126,176 116,183 C104,192 85,202 80,220Z"/>
 </vector>`;
