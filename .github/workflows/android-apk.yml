@@ -43,6 +43,10 @@ jobs:
         working-directory: wfh_approval_planner_android_source/wfh_planner_android
         run: npx cap add android
 
+      - name: Configure Maven Central mirror fallback
+        working-directory: wfh_approval_planner_android_source/wfh_planner_android
+        run: node scripts/add-gradle-mirror.mjs
+
       - name: Patch Android notification permissions
         working-directory: wfh_approval_planner_android_source/wfh_planner_android
         run: npm run android:patch
