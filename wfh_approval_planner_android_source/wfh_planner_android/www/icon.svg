@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0a0a0a"/><text x="256" y="300" text-anchor="middle" font-family="Arial,sans-serif" font-size="178" font-weight="800" fill="#fff">W</text><circle cx="398" cy="385" r="42" fill="#F97316"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#000000"/>
+<g transform="translate(48 55) scale(1.62)">
+<defs><clipPath id="sun"><rect x="0" y="0" width="256" height="116"/></clipPath></defs>
+<path fill="#E31837" d="M89 116a39 39 0 1 1 78 0z M18 139Q128 93 238 139Q128 113 18 139Z"/>
+<path stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" d="M128 20V55M76 42L93 71M180 42L163 71M42 83L77 96M214 83L179 96M19 119H54M237 119H202"/>
+<path fill="#FFFFFF" d="M80 220c17-18 47-29 66-43 12-9 11-17-7-21-12-3-17-8-10-14 8-7 23-10 40-13-32 1-60 7-72 17-10 9-4 17 14 22 12 4 15 8 5 15-12 9-31 19-36 37Z"/>
+</g>
+</svg>
