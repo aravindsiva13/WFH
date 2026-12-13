@@ -1,12 +1,12 @@
 {
-  "name": "WFH Approval Planner",
-  "short_name": "WFH Planner",
+  "name": "Aarambh",
+  "short_name": "Aarambh",
   "start_url": "./index.html#today",
   "scope": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#ffffff",
-  "description": "Offline-first WFH routine, proposal and work evidence planner.",
+  "description": "Daily routines, spiritual practice, notes and personal growth.",
   "icons": [
     {
       "src": "icon.svg",
