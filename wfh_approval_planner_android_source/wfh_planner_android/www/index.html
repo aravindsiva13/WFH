@@ -74,7 +74,7 @@ input, select, textarea { max-width: 100%; }
   .card.tight { padding: 11px 13px; }
   .task { gap: 10px; }
   .task-time { font-size: 10px; }
-  .dock { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-left: 5px; padding-right: 5px; }
+  .dock { grid-template-columns: repeat(5, minmax(0, 1fr)); padding-left: 5px; padding-right: 5px; }
   .nav-btn { min-width: 0; font-size: 10px; }
   .nav-btn svg { width: 19px; height: 19px; }
   .modal-backdrop { padding: 8px; }
@@ -154,6 +154,17 @@ input, select, textarea { max-width: 100%; }
 }
 
 .evidence-list{display:grid;gap:9px;margin-top:14px}.evidence-item{border:1px solid var(--border);border-radius:14px;padding:12px;background:var(--surface)}.evidence-item .meta{font:11px var(--mono);color:var(--muted);margin-bottom:5px}.evidence-item strong{display:block;font-size:14px}.evidence-item p{font-size:13px;color:var(--muted);margin:5px 0 0;white-space:pre-wrap}.evidence-item button{margin-top:8px}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Notes workspace: illustrated paper garden */
+.notes-hero{position:relative;overflow:hidden;min-height:178px;padding:22px;border-radius:22px;border:1px solid #e9d9c9;background:linear-gradient(125deg,#fff4e8 0%,#f8e9d8 48%,#e8f0e8 100%);color:#29231e}
+.notes-hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#b58c6a 1px,transparent 1px);background-size:17px 17px;opacity:.18;mask-image:linear-gradient(90deg,transparent 0%,#000 100%)}
+.notes-art{position:absolute;right:0;bottom:0;width:min(48%,230px);height:100%;opacity:.92;pointer-events:none}
+.notes-hero-copy{position:relative;z-index:1;max-width:65%}.notes-hero h1{font-size:34px;margin:8px 0}.notes-hero .sub{color:#67594d;font-size:13px}
+.note-tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.note-chip{border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 13px;font-size:12px;font-weight:800}.note-chip.active{background:var(--ink);border-color:var(--ink);color:var(--canvas)}
+.note-editor{border:1px solid var(--border);background:var(--surface);border-radius:18px;padding:15px;margin:14px 0}.note-editor .field{margin:9px 0}.note-editor textarea{min-height:150px;line-height:1.55}
+.note-list{display:grid;gap:10px}.note-item{border:1px solid var(--border);border-radius:15px;padding:13px;background:var(--surface)}.note-item.pinned{border-color:color-mix(in srgb,var(--accent) 55%,var(--border));background:color-mix(in srgb,var(--accent) 5%,var(--surface))}.note-item h3{font-size:16px;margin:0 0 5px}.note-item p{font-size:13px;color:var(--muted);white-space:pre-wrap;line-height:1.5;margin:7px 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.note-meta{font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.04em}.note-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.note-search{width:100%;min-height:44px;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--canvas);color:var(--ink);font-size:15px}
+@media(max-width:539px){.notes-hero{min-height:160px;padding:18px}.notes-hero-copy{max-width:72%}.notes-hero h1{font-size:30px}.notes-art{width:43%}.note-editor{padding:13px}}
+@media(min-width:700px){#screen-notes.active{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);gap:0 22px;align-content:start}#screen-notes>.kicker,#screen-notes>h1,#screen-notes>p.sub,#screen-notes>.notes-hero,#screen-notes>.note-tools,#screen-notes>#noteSearch{grid-column:1/-1}#screen-notes>.note-editor{grid-column:1;align-self:start}#screen-notes>#notesList{grid-column:2;align-self:start}}
 </style>
 </head>
 <body>
@@ -241,7 +252,46 @@ input, select, textarea { max-width: 100%; }
     <div class="card"><h3>Personal practice note</h3><p class="sub" style="margin:8px 0 0">Face east at sunrise if that is part of your chosen practice. Keep the routine calm and sustainable; do not treat counts or dates as a promise of workplace approval.</p></div>
    </section>
 
-   <section class="screen" id="screen-settings">
+   
+    <section class="screen" id="screen-notes">
+     <div class="kicker">Personal space · Offline journal</div>
+     <h1>Notes<span class="accent">.</span></h1>
+     <p class="sub">Capture your plans, thoughts, gratitude and daily learning. Your notes stay on this device.</p>
+     <div class="notes-hero">
+      <div class="notes-hero-copy"><div class="kicker" style="color:#98633d">A little space for clarity</div><h1>Write it.<br>Make it real.</h1><p class="sub">Small reflections become meaningful progress.</p></div>
+      <svg class="notes-art" viewBox="0 0 230 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+       <circle cx="166" cy="54" r="29" fill="#F3C98D" opacity=".9"/>
+       <path d="M0 165C42 139 67 155 105 130C143 105 172 123 230 90V190H0V165Z" fill="#B7C9AE"/>
+       <path d="M78 190C90 153 112 126 146 110C153 145 137 172 119 190" fill="#6F947B"/>
+       <path d="M144 190C151 154 175 130 204 118C208 149 190 176 174 190" fill="#8EAD8D"/>
+       <path d="M108 190C112 151 99 119 74 96C52 130 66 169 82 190" fill="#91AA8C"/>
+       <path d="M112 190C113 151 124 126 146 110" stroke="#52785F" stroke-width="3" stroke-linecap="round"/>
+       <path d="M82 190C81 153 77 123 74 96" stroke="#66866A" stroke-width="2.5" stroke-linecap="round"/>
+       <path d="M171 190C177 158 190 135 204 118" stroke="#66866A" stroke-width="2.5" stroke-linecap="round"/>
+       <path d="M24 38C39 25 57 26 68 40C54 52 37 54 24 38Z" fill="#D99A69" opacity=".8"/>
+       <path d="M42 39L61 34" stroke="#A66E4B" stroke-width="1.5"/>
+      </svg>
+     </div>
+     <div class="note-tools" aria-label="Note templates">
+      <button class="note-chip active" data-note-template="daily">Daily plan</button>
+      <button class="note-chip" data-note-template="gratitude">Gratitude</button>
+      <button class="note-chip" data-note-template="reflection">Reflection</button>
+      <button class="note-chip" data-note-template="ideas">Ideas</button>
+      <button class="note-chip" data-note-template="quick">Quick note</button>
+     </div>
+     <input class="note-search" id="noteSearch" type="search" placeholder="Search your notes..." aria-label="Search notes">
+     <div class="note-editor">
+      <div class="row"><h2 id="noteEditorHeading">New daily plan</h2><span class="tiny" id="noteSaveState">Not saved</span></div>
+      <div class="field"><label for="noteTitle">Title</label><input id="noteTitle" maxlength="100" placeholder="Give this note a title"></div>
+      <div class="field"><label for="noteBody">Your note</label><textarea id="noteBody" maxlength="12000" placeholder="Write freely..."></textarea></div>
+      <div class="row" style="flex-wrap:wrap"><button class="btn primary" id="saveNote">Save note</button><button class="btn" id="newNote">New note</button><button class="btn ghost" id="cancelNoteEdit" hidden>Cancel edit</button></div>
+      <p class="tiny" style="margin:10px 0 0">Saved locally on this device. Export an app backup before changing or uninstalling devices.</p>
+     </div>
+     <div class="section-head"><h2>Saved notes</h2><span class="tiny" id="noteCount">0 notes</span></div>
+     <div class="note-list" id="notesList" aria-live="polite"><div class="empty">Your notes will appear here.</div></div>
+    </section>
+
+    <section class="screen" id="screen-settings">
     <div class="kicker">Personalise the app</div><h1>Settings<span class="accent">.</span></h1><p class="sub">Manage reminders, appearance and your local data.</p>
     <div class="card">
      <div class="section-head" style="margin-top:0"><h2>Reminders</h2><span class="tiny" id="permissionState">Not enabled</span></div>
@@ -282,7 +332,8 @@ input, select, textarea { max-width: 100%; }
   <button class="nav-btn" data-screen="today" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 9h18m-13 4h4m-4 4h7"/></svg><span>Today</span></button>
   <button class="nav-btn" data-screen="timeline"><svg viewBox="0 0 24 24"><path d="M6 4v16m0-13h12l-3 4 3 4H6"/></svg><span>Timeline</span></button>
   <button class="nav-btn" data-screen="practice"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M3 12h3m12 0h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="5"/></svg><span>Practice</span></button>
-  <button class="nav-btn" data-screen="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.1l-.2.1-.3 1.8h-3.3l-.3-1.8a1.7 1.7 0 0 0-1.7-1l-.2.1-1.7.8-1.7-2.9.1-.1a1.7 1.7 0 0 0 .3-1.9L5 13.7l-1.8-.3v-3.3l1.8-.3a1.7 1.7 0 0 0 1-1.7l-.1-.2-.8-1.7L8 4.5l.1.1a1.7 1.7 0 0 0 1.9.3l.2-.1.3-1.8h3.3l.3 1.8a1.7 1.7 0 0 0 1.7 1l.2-.1 1.7-.8 1.7 2.9-.1.1a1.7 1.7 0 0 0-.3 1.9l.1.2 1.8.3v3.3l-1.8.3z"/></svg><span>Settings</span></button>
+  <button class="nav-btn" data-screen="notes"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></svg><span>Notes</span></button>
+   <button class="nav-btn" data-screen="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.1l-.2.1-.3 1.8h-3.3l-.3-1.8a1.7 1.7 0 0 0-1.7-1l-.2.1-1.7.8-1.7-2.9.1-.1a1.7 1.7 0 0 0 .3-1.9L5 13.7l-1.8-.3v-3.3l1.8-.3a1.7 1.7 0 0 0 1-1.7l-.1-.2-.8-1.7L8 4.5l.1.1a1.7 1.7 0 0 0 1.9.3l.2-.1.3-1.8h3.3l.3 1.8a1.7 1.7 0 0 0 1.7 1l.2-.1 1.7-.8 1.7 2.9-.1.1a1.7 1.7 0 0 0-.3 1.9l.1.2 1.8.3v3.3l-1.8.3z"/></svg><span>Settings</span></button>
  </nav>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -293,12 +344,12 @@ input, select, textarea { max-width: 100%; }
 <script>
 (()=>{
  const KEY='zivaaq-wfh-planner-v1';
- const defaults={schemaVersion:2,tasks:{},counters:{},workWins:[],proposal:{status:'Preparing',days:'3 days',start:'2027-01-11',availability:'Available during normal working hours, reachable by phone and chat, and attending all required meetings.',deliverables:'Daily task updates, on-time delivery, early blocker communication, and a weekly progress summary.'},settings:{morningTime:'06:15',ganeshTime:'06:30',eveningTime:'20:00',workTime:'18:00',alertMode:'all',dark:false,motion:true,sound:true,haptics:true},fired:{}};
- let state;try{state={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};state.settings={...defaults.settings,...(state.settings||{})};if(typeof state.settings.dark!=='boolean')state.settings.dark=false;state.tasks=state.tasks||{};state.counters=state.counters||{};state.proposal={...defaults.proposal,...(state.proposal||{})};state.workWins=Array.isArray(state.workWins)?state.workWins:[];state.fired=state.fired||{};state.schemaVersion=2}catch(e){state=JSON.parse(JSON.stringify(defaults))}
+ const defaults={schemaVersion:3,tasks:{},counters:{},notes:[],workWins:[],proposal:{status:'Preparing',days:'3 days',start:'2027-01-11',availability:'Available during normal working hours, reachable by phone and chat, and attending all required meetings.',deliverables:'Daily task updates, on-time delivery, early blocker communication, and a weekly progress summary.'},settings:{morningTime:'06:15',ganeshTime:'06:30',eveningTime:'20:00',workTime:'18:00',alertMode:'all',dark:false,motion:true,sound:true,haptics:true},fired:{}};
+ let state;try{state={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};state.settings={...defaults.settings,...(state.settings||{})};if(typeof state.settings.dark!=='boolean')state.settings.dark=false;state.tasks=state.tasks||{};state.counters=state.counters||{};state.proposal={...defaults.proposal,...(state.proposal||{})};state.workWins=Array.isArray(state.workWins)?state.workWins:[];state.notes=Array.isArray(state.notes)?state.notes:[];state.fired=state.fired||{};state.schemaVersion=3}catch(e){state=JSON.parse(JSON.stringify(defaults))}
  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
  const localDate=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
  const today=()=>localDate();
- const persist=()=>{try{state.schemaVersion=2;localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){toast('Storage is unavailable or full. Export a backup and clear browser space.');return false}};
+ const persist=()=>{try{state.schemaVersion=3;localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){toast('Storage is unavailable or full. Export a backup and clear browser space.');return false}};
  function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),3200)}
  function setTheme(){document.documentElement.dataset.theme=state.settings.dark?'dark':'light';$('#darkToggle').checked=!!state.settings.dark}
  function animateIn(el){
@@ -337,6 +388,22 @@ function haptic(kind='tap'){
  $('#copyProposal').onclick=async()=>{const text=$('#proposalDraft').value||generateProposal();try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text)}else{$('#proposalDraft').focus();$('#proposalDraft').select();if(!document.execCommand('copy'))throw Error('Copy unavailable')}toast('Manager message copied.')}catch(e){toast('Copy was blocked. Select the message and copy it manually.')}};
  
 
+ 
+ let activeNoteId=null,activeNoteTemplate='daily';
+ const noteTemplates={
+  daily:{label:'Daily plan',title:'Daily plan · '+today(),body:'TOP 3 PRIORITIES\n1. \n2. \n3. \n\nSCHEDULE / APPOINTMENTS\n\nONE THING I MUST FINISH\n\nNOTES\n'},
+  gratitude:{label:'Gratitude',title:'Three things I am grateful for',body:'1. \n2. \n3. \n\nOne person I appreciate today:\n\nWhy this matters to me:\n'},
+  reflection:{label:'Reflection',title:'Daily reflection · '+today(),body:'WHAT WENT WELL?\n\nWHAT WAS DIFFICULT?\n\nWHAT DID I LEARN?\n\nWHAT WILL I IMPROVE TOMORROW?\n'},
+  ideas:{label:'Ideas',title:'New idea',body:'THE IDEA\n\nWHO DOES IT HELP?\n\nFIRST SMALL STEP\n\nQUESTIONS TO EXPLORE\n'},
+  quick:{label:'Quick note',title:'Quick note',body:''}
+ };
+ function escapeHTML(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+ function resetNoteEditor(template='daily'){activeNoteId=null;activeNoteTemplate=template;const t=noteTemplates[template]||noteTemplates.daily;$('#noteEditorHeading').textContent='New '+t.label.toLowerCase();$('#noteTitle').value=t.title;$('#noteBody').value=t.body;$('#noteSaveState').textContent='Not saved';$('#cancelNoteEdit').hidden=true;$('[data-note-template]').forEach(b=>b.classList.toggle('active',b.dataset.noteTemplate===template))}
+ function renderNotes(){const host=$('#notesList');if(!host)return;const q=$('#noteSearch').value.trim().toLowerCase();const notes=state.notes.slice().sort((a,b)=>(Number(b.pinned)-Number(a.pinned))||b.updatedAt-a.updatedAt).filter(n=>!q||(n.title+' '+n.body+' '+n.type).toLowerCase().includes(q));$('#noteCount').textContent=state.notes.length+' '+(state.notes.length===1?'note':'notes');host.innerHTML='';if(!notes.length){host.innerHTML='<div class="empty">'+(q?'No matching notes.':'No notes yet. Choose a template and write your first note.')+'</div>';return}notes.forEach(n=>{const article=document.createElement('article');article.className='note-item'+(n.pinned?' pinned':'');const meta=document.createElement('div');meta.className='note-meta';meta.textContent=(n.pinned?'PINNED · ':'')+(n.type||'Note').toUpperCase()+' · '+new Date(n.updatedAt).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});const title=document.createElement('h3');title.textContent=n.title||'Untitled note';const body=document.createElement('p');body.textContent=n.body||'No note content';const actions=document.createElement('div');actions.className='note-actions';[['Edit',()=>editNote(n.id)], [n.pinned?'Unpin':'Pin',()=>{n.pinned=!n.pinned;n.updatedAt=Date.now();persist();renderNotes()}],['Delete',()=>{if(confirm('Delete this note?')){state.notes=state.notes.filter(x=>x.id!==n.id);if(activeNoteId===n.id)resetNoteEditor();persist();renderNotes();toast('Note deleted.')}}]].forEach(([label,fn])=>{const b=document.createElement('button');b.className='btn'+(label==='Delete'?' danger':'');b.textContent=label;b.addEventListener('click',fn);actions.append(b)});article.append(meta,title,body,actions);host.append(article)})}
+ function editNote(id){const n=state.notes.find(x=>x.id===id);if(!n)return;activeNoteId=id;activeNoteTemplate=n.type||'quick';$('#noteEditorHeading').textContent='Edit note';$('#noteTitle').value=n.title;$('#noteBody').value=n.body;$('#noteSaveState').textContent='Saved note';$('#cancelNoteEdit').hidden=false;$('[data-note-template]').forEach(b=>b.classList.toggle('active',b.dataset.noteTemplate===activeNoteTemplate));$('#noteTitle').focus();$('.app-scroll').scrollTo({top:0,behavior:'smooth'})}
+ $('[data-note-template]').forEach(b=>b.addEventListener('click',()=>resetNoteEditor(b.dataset.noteTemplate)));
+ $('#saveNote').onclick=()=>{const title=$('#noteTitle').value.trim(),body=$('#noteBody').value.trim();if(!title&&!body){toast('Write a title or some note content first.');return}const now=Date.now();if(activeNoteId){const n=state.notes.find(x=>x.id===activeNoteId);if(n){n.title=title||'Untitled note';n.body=body;n.type=activeNoteTemplate;n.updatedAt=now}}else state.notes.push({id:(crypto.randomUUID?crypto.randomUUID():String(now)),title:title||'Untitled note',body,type:activeNoteTemplate,pinned:false,createdAt:now,updatedAt:now});persist();renderNotes();$('#noteSaveState').textContent='Saved just now';toast('Note saved on this device.');activeNoteId=null;$('#cancelNoteEdit').hidden=true;};
+ $('#newNote').onclick=()=>resetNoteEditor('quick');$('#cancelNoteEdit').onclick=()=>resetNoteEditor('daily');$('#noteSearch').addEventListener('input',renderNotes);resetNoteEditor('daily');renderNotes();
  function renderWins(){const host=$('#workWins');if(!host)return;host.innerHTML='';const wins=state.workWins.slice().sort((a,b)=>b.createdAt-a.createdAt);if(!wins.length){host.innerHTML='<p class="tiny">No work evidence recorded yet.</p>';return;}wins.forEach(w=>{const item=document.createElement('article');item.className='evidence-item';const meta=document.createElement('div');meta.className='meta';meta.textContent=new Date(w.createdAt).toLocaleDateString('en-IN')+' · '+w.type;const title=document.createElement('strong');title.textContent=w.title;const impact=document.createElement('p');impact.textContent=w.impact;const del=document.createElement('button');del.className='btn';del.type='button';del.textContent='Delete';del.addEventListener('click',()=>{state.workWins=state.workWins.filter(x=>x.id!==w.id);persist();renderWins()});item.append(meta,title,impact,del);host.append(item)})}
  $('#saveWin').onclick=()=>{const title=$('#winTitle').value.trim(),impact=$('#winImpact').value.trim();if(!title||!impact){toast('Enter both the work win and its impact.');return;}state.workWins.push({id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),title,impact,type:$('#winType').value,createdAt:Date.now()});persist();$('#winTitle').value='';$('#winImpact').value='';renderWins();haptic('success');toast('Work evidence saved.')};
  function downloadText(filename,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
@@ -479,8 +546,8 @@ async function requestPermission(){
  $('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))$('#modal').classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('open')});
  $('#exportData').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='wfh-planner-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Backup exported.')};
  $('#importData').onclick=()=>$('#importFile').click();
- $('#importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const incoming=JSON.parse(await f.text());if(!incoming||typeof incoming!=='object'||Array.isArray(incoming)||!incoming.tasks||typeof incoming.tasks!=='object'||!incoming.settings||typeof incoming.settings!=='object'||Array.isArray(incoming.settings))throw Error('Invalid backup');const allowedTasks=Object.values(incoming.tasks).every(v=>typeof v==='boolean'),allowedSettings=['morningTime','ganeshTime','eveningTime','workTime'].every(k=>typeof (incoming.settings[k]??defaults.settings[k])==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(incoming.settings[k]??defaults.settings[k]));if(!allowedTasks||!allowedSettings)throw Error('Invalid backup values');const next={...defaults,...incoming,proposal:{...defaults.proposal,...(incoming.proposal||{})},workWins:Array.isArray(incoming.workWins)?incoming.workWins.filter(w=>w&&typeof w.title==='string'&&typeof w.impact==='string').slice(0,500):[],tasks:{...incoming.tasks},counters:incoming.counters&&typeof incoming.counters==='object'?incoming.counters:{},fired:incoming.fired&&typeof incoming.fired==='object'?incoming.fired:{},settings:{...defaults.settings,...incoming.settings}};if(typeof next.settings.dark!=='boolean'||typeof next.settings.motion!=='boolean'||typeof next.settings.sound!=='boolean'||typeof next.settings.haptics!=='boolean'||!['all','routine','milestones'].includes(next.settings.alertMode))throw Error('Invalid settings');state=next;persist();loadSettings();updateTaskUI();updateStats();renderWins();scheduleLoop();toast('Backup restored.')}catch(err){toast('Backup is invalid or incompatible. Your existing data was kept.')}e.target.value=''};
- $('#resetData').onclick=()=>{if(confirm('Reset all WFH planner tasks and settings on this browser? This cannot be undone unless you exported a backup.')){state=JSON.parse(JSON.stringify(defaults));persist();loadSettings();updateTaskUI();updateStats();renderWins();scheduleLoop();toast('App data reset.')}};
+ $('#importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const incoming=JSON.parse(await f.text());if(!incoming||typeof incoming!=='object'||Array.isArray(incoming)||!incoming.tasks||typeof incoming.tasks!=='object'||!incoming.settings||typeof incoming.settings!=='object'||Array.isArray(incoming.settings))throw Error('Invalid backup');const allowedTasks=Object.values(incoming.tasks).every(v=>typeof v==='boolean'),allowedSettings=['morningTime','ganeshTime','eveningTime','workTime'].every(k=>typeof (incoming.settings[k]??defaults.settings[k])==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(incoming.settings[k]??defaults.settings[k]));if(!allowedTasks||!allowedSettings)throw Error('Invalid backup values');const next={...defaults,...incoming,proposal:{...defaults.proposal,...(incoming.proposal||{})},notes:Array.isArray(incoming.notes)?incoming.notes.filter(n=>n&&typeof n.title==='string'&&typeof n.body==='string').slice(0,2000):[],workWins:Array.isArray(incoming.workWins)?incoming.workWins.filter(w=>w&&typeof w.title==='string'&&typeof w.impact==='string').slice(0,500):[],tasks:{...incoming.tasks},counters:incoming.counters&&typeof incoming.counters==='object'?incoming.counters:{},fired:incoming.fired&&typeof incoming.fired==='object'?incoming.fired:{},settings:{...defaults.settings,...incoming.settings}};if(typeof next.settings.dark!=='boolean'||typeof next.settings.motion!=='boolean'||typeof next.settings.sound!=='boolean'||typeof next.settings.haptics!=='boolean'||!['all','routine','milestones'].includes(next.settings.alertMode))throw Error('Invalid settings');state=next;persist();loadSettings();updateTaskUI();updateStats();renderWins();renderNotes();scheduleLoop();toast('Backup restored.')}catch(err){toast('Backup is invalid or incompatible. Your existing data was kept.')}e.target.value=''};
+ $('#resetData').onclick=()=>{if(confirm('Reset all WFH planner tasks and settings on this browser? This cannot be undone unless you exported a backup.')){state=JSON.parse(JSON.stringify(defaults));persist();loadSettings();updateTaskUI();updateStats();renderWins();renderNotes();scheduleLoop();toast('App data reset.')}};
  window.addEventListener('storage',e=>{if(e.key===KEY){try{state=JSON.parse(e.newValue);updateTaskUI();updateStats();loadSettings()}catch(err){}}});
 
  let deferredInstall=null;
@@ -489,7 +556,7 @@ async function requestPermission(){
  if('serviceWorker' in navigator && location.protocol.startsWith('http')){navigator.serviceWorker.register('./sw.js').then(()=>{$('#pwaStatus').textContent='Offline app shell enabled. Background alerts still require a configured push service.'}).catch(()=>{$('#pwaStatus').textContent='Offline installation could not be enabled on this host.'})}
 
  if(location.hash&&$('#screen-'+location.hash.slice(1)))openScreen(location.hash.slice(1),{fromPop:true});else history.replaceState({screen:'today'},'','#today');
- loadSettings();updateTaskUI();updateStats();renderWins();scheduleLoop();if(window.WFHNative?.isNative){prepareNativeNotificationChannel().then(()=>scheduleNativeReminders()).catch(e=>console.warn('Native reminders awaiting permission',e));}setInterval(updateStats,30000);
+ loadSettings();updateTaskUI();updateStats();renderWins();renderNotes();scheduleLoop();if(window.WFHNative?.isNative){prepareNativeNotificationChannel().then(()=>scheduleNativeReminders()).catch(e=>console.warn('Native reminders awaiting permission',e));}setInterval(updateStats,30000);
 })();
 </script>
 </body>
