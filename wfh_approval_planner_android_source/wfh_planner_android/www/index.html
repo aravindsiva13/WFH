@@ -9,10 +9,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800;900&family=Barlow+Condensed:wght@900&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap');
 :root{
  --canvas:#fff;--surface:#f8f8f8;--raised:#f2f2f2;--border:#e8e8e8;--ink:#0a0a0a;--muted:#555;--dock:#0a0a0a;
- --accent:#f97316;--accent-text:#a34100;--error:#b72323;--success:#18794e;
+ --accent:#E31837;--accent-text:#B5122B;--error:#b72323;--success:#18794e;
  --edge:clamp(12px,4.8vw,24px);--radius:16px;--shadow:0 14px 40px rgba(0,0,0,.09);
 }
-:root[data-theme="dark"]{--canvas:#09090b;--surface:#111113;--raised:#18181b;--border:#27272a;--ink:#fafafa;--muted:#b7b7bd;--dock:#0a0a0a;--accent-text:#ffab71;--error:#ffa7a0;--success:#82d6ad}
+:root[data-theme="dark"]{--canvas:#09090b;--surface:#111113;--raised:#18181b;--border:#27272a;--ink:#fafafa;--muted:#b7b7bd;--dock:#0a0a0a;--accent-text:#FF6478;--error:#ffa7a0;--success:#82d6ad}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--canvas);color:var(--ink);font-family:"DM Sans",Arial,sans-serif}body{min-height:100dvh}
 button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:2px}
 .app-shell{min-height:100dvh;max-width:560px;margin:auto;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--canvas);position:relative}
@@ -23,7 +23,7 @@ main{padding:18px var(--edge) 26px}.screen{display:none}.screen.active{display:b
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin:14px 0}.card.tight{padding:13px}.hero{padding:20px;background:var(--raised);border:1px solid var(--border);border-radius:20px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:150px;height:150px;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:50%;right:-60px;top:-65px;box-shadow:0 0 0 18px color-mix(in srgb,var(--accent) 5%,transparent),0 0 0 38px color-mix(in srgb,var(--accent) 3%,transparent);pointer-events:none}
 .hero h1{max-width:340px}.hero .sub{max-width:390px}.accent{color:var(--accent-text)}.countdown{display:flex;gap:8px;margin-top:20px}.count{background:var(--canvas);border:1px solid var(--border);border-radius:12px;padding:10px 12px;min-width:68px}.count strong{display:block;font:800 25px/1 Barlow,sans-serif}.count small{display:block;margin-top:5px;font-size:9px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 10px}.section-head h2{font-size:21px}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}
-.btn{min-height:44px;border-radius:12px;border:1px solid var(--border);padding:10px 14px;background:var(--raised);color:var(--ink);font-weight:700;font-size:13px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#1b1008}.btn.ghost{background:transparent}.btn.danger{color:var(--error)}.btn.full{width:100%}.btn:active{transform:scale(.97)}
+.btn{min-height:44px;border-radius:12px;border:1px solid var(--border);padding:10px 14px;background:var(--raised);color:var(--ink);font-weight:700;font-size:13px}.btn.primary{background:var(--accent);border-color:var(--accent);color:#FFFFFF}.btn.ghost{background:transparent}.btn.danger{color:var(--error)}.btn.full{width:100%}.btn:active{transform:scale(.97)}
 .progress{height:7px;border-radius:20px;background:var(--border);overflow:hidden;margin:12px 0 7px}.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
 .task{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--border)}.task:first-child{border-top:0}.task input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);flex:none}.task-copy{flex:1;min-width:0}.task-title{font-weight:700;font-size:14px}.task-desc{font-size:12px;color:var(--muted);line-height:1.45;margin-top:3px}.task-time{font:11px "DM Mono",monospace;color:var(--accent-text);white-space:nowrap}
 .mantra{padding:14px;background:var(--canvas);border:1px solid var(--border);border-radius:13px;margin:10px 0}.mantra-text{font:500 14px/1.5 "DM Mono",monospace;margin:7px 0;color:var(--ink)}.japa-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.japa-count{font:500 12px "DM Mono",monospace;color:var(--muted);min-width:66px}.japa-controls .btn{min-height:40px;padding:8px 11px}.japa-controls .btn:disabled{opacity:.4;cursor:not-allowed}.count-pill{font:500 11px "DM Mono",monospace;border:1px solid var(--border);padding:4px 8px;border-radius:99px;color:var(--muted)}
@@ -156,10 +156,10 @@ input, select, textarea { max-width: 100%; }
 .evidence-list{display:grid;gap:9px;margin-top:14px}.evidence-item{border:1px solid var(--border);border-radius:14px;padding:12px;background:var(--surface)}.evidence-item .meta{font:11px var(--mono);color:var(--muted);margin-bottom:5px}.evidence-item strong{display:block;font-size:14px}.evidence-item p{font-size:13px;color:var(--muted);margin:5px 0 0;white-space:pre-wrap}.evidence-item button{margin-top:8px}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* Notes workspace: illustrated paper garden */
-.notes-hero{position:relative;overflow:hidden;min-height:178px;padding:22px;border-radius:22px;border:1px solid #e9d9c9;background:linear-gradient(125deg,#fff4e8 0%,#f8e9d8 48%,#e8f0e8 100%);color:#29231e}
-.notes-hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#b58c6a 1px,transparent 1px);background-size:17px 17px;opacity:.18;mask-image:linear-gradient(90deg,transparent 0%,#000 100%)}
+.notes-hero{position:relative;overflow:hidden;min-height:178px;padding:22px;border-radius:22px;border:1px solid #E31837;background:linear-gradient(125deg,#FFFFFF 0%,#FFF5F6 52%,#FCE7EA 100%);color:#111111}
+.notes-hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#E31837 1px,transparent 1px);background-size:17px 17px;opacity:.18;mask-image:linear-gradient(90deg,transparent 0%,#000 100%)}
 .notes-art{position:absolute;right:0;bottom:0;width:min(48%,230px);height:100%;opacity:.92;pointer-events:none}
-.notes-hero-copy{position:relative;z-index:1;max-width:65%}.notes-hero h1{font-size:34px;margin:8px 0}.notes-hero .sub{color:#67594d;font-size:13px}
+.notes-hero-copy{position:relative;z-index:1;max-width:65%}.notes-hero h1{font-size:34px;margin:8px 0}.notes-hero .sub{color:#B5122B;font-size:13px}
 .note-tools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.note-chip{border:1px solid var(--border);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 13px;font-size:12px;font-weight:800}.note-chip.active{background:var(--ink);border-color:var(--ink);color:var(--canvas)}
 .note-editor{border:1px solid var(--border);background:var(--surface);border-radius:18px;padding:15px;margin:14px 0}.note-editor .field{margin:9px 0}.note-editor textarea{min-height:150px;line-height:1.55}
 .note-list{display:grid;gap:10px}.note-item{border:1px solid var(--border);border-radius:15px;padding:13px;background:var(--surface)}.note-item.pinned{border-color:color-mix(in srgb,var(--accent) 55%,var(--border));background:color-mix(in srgb,var(--accent) 5%,var(--surface))}.note-item h3{font-size:16px;margin:0 0 5px}.note-item p{font-size:13px;color:var(--muted);white-space:pre-wrap;line-height:1.5;margin:7px 0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.note-meta{font:10px "DM Mono",monospace;color:var(--muted);letter-spacing:.04em}.note-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.note-search{width:100%;min-height:44px;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--canvas);color:var(--ink);font-size:15px}
@@ -266,18 +266,18 @@ input, select, textarea { max-width: 100%; }
      <h1>Notes<span class="accent">.</span></h1>
      <p class="sub">Capture your plans, thoughts, gratitude and daily learning. Your notes stay on this device.</p>
      <div class="notes-hero">
-      <div class="notes-hero-copy"><div class="kicker" style="color:#98633d">A little space for clarity</div><h1>Write it.<br>Make it real.</h1><p class="sub">Small reflections become meaningful progress.</p></div>
+      <div class="notes-hero-copy"><div class="kicker" style="color:#E31837">A little space for clarity</div><h1>Write it.<br>Make it real.</h1><p class="sub">Small reflections become meaningful progress.</p></div>
       <svg class="notes-art" viewBox="0 0 230 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-       <circle cx="166" cy="54" r="29" fill="#F3C98D" opacity=".9"/>
-       <path d="M0 165C42 139 67 155 105 130C143 105 172 123 230 90V190H0V165Z" fill="#B7C9AE"/>
-       <path d="M78 190C90 153 112 126 146 110C153 145 137 172 119 190" fill="#6F947B"/>
-       <path d="M144 190C151 154 175 130 204 118C208 149 190 176 174 190" fill="#8EAD8D"/>
-       <path d="M108 190C112 151 99 119 74 96C52 130 66 169 82 190" fill="#91AA8C"/>
-       <path d="M112 190C113 151 124 126 146 110" stroke="#52785F" stroke-width="3" stroke-linecap="round"/>
-       <path d="M82 190C81 153 77 123 74 96" stroke="#66866A" stroke-width="2.5" stroke-linecap="round"/>
-       <path d="M171 190C177 158 190 135 204 118" stroke="#66866A" stroke-width="2.5" stroke-linecap="round"/>
-       <path d="M24 38C39 25 57 26 68 40C54 52 37 54 24 38Z" fill="#D99A69" opacity=".8"/>
-       <path d="M42 39L61 34" stroke="#A66E4B" stroke-width="1.5"/>
+       <circle cx="166" cy="54" r="29" fill="#FCE7EA" opacity=".9"/>
+       <path d="M0 165C42 139 67 155 105 130C143 105 172 123 230 90V190H0V165Z" fill="#FCE7EA"/>
+       <path d="M78 190C90 153 112 126 146 110C153 145 137 172 119 190" fill="#E31837"/>
+       <path d="M144 190C151 154 175 130 204 118C208 149 190 176 174 190" fill="#E31837"/>
+       <path d="M108 190C112 151 99 119 74 96C52 130 66 169 82 190" fill="#E31837"/>
+       <path d="M112 190C113 151 124 126 146 110" stroke="#B5122B" stroke-width="3" stroke-linecap="round"/>
+       <path d="M82 190C81 153 77 123 74 96" stroke="#E31837" stroke-width="2.5" stroke-linecap="round"/>
+       <path d="M171 190C177 158 190 135 204 118" stroke="#E31837" stroke-width="2.5" stroke-linecap="round"/>
+       <path d="M24 38C39 25 57 26 68 40C54 52 37 54 24 38Z" fill="#E31837" opacity=".8"/>
+       <path d="M42 39L61 34" stroke="#B5122B" stroke-width="1.5"/>
       </svg>
      </div>
      <div class="note-tools" aria-label="Note templates">
