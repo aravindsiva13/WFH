@@ -52,15 +52,15 @@ const mainActivity=path.join(java,'MainActivity.java');
 if(fs.existsSync(mainActivity)){
  let m=fs.readFileSync(mainActivity,'utf8');
  if(!m.includes('registerPlugin(WFHMediaPlugin.class)')){
-  const onCreate=/(@Override\\s+)?protected\\s+void\\s+onCreate\\s*\\(\\s*android\\.os\\.Bundle\\s+\\w+\\s*\\)\\s*\\{/;
+  const onCreate=/(@Override\s+)?protected\s+void\s+onCreate\s*\(\s*(?:android\.os\.)?Bundle\s+\w+\s*\)\s*\{/;
   const match=m.match(onCreate);
   if(match){
    const insertAt=match.index+match[0].length;
-   m=m.slice(0,insertAt)+'\\n        registerPlugin(WFHMediaPlugin.class);'+m.slice(insertAt);
+   m=m.slice(0,insertAt)+'\n        registerPlugin(WFHMediaPlugin.class);'+m.slice(insertAt);
   } else {
    const classOpen=m.indexOf('{',m.indexOf('class MainActivity'));
    if(classOpen<0) throw new Error('Could not locate MainActivity class body');
-   m=m.slice(0,classOpen+1)+'\\n @Override public void onCreate(android.os.Bundle savedInstanceState){registerPlugin(WFHMediaPlugin.class);super.onCreate(savedInstanceState);}\\n'+m.slice(classOpen+1);
+   m=m.slice(0,classOpen+1)+'\n @Override public void onCreate(android.os.Bundle savedInstanceState){registerPlugin(WFHMediaPlugin.class);super.onCreate(savedInstanceState);}\n'+m.slice(classOpen+1);
   }
   fs.writeFileSync(mainActivity,m);
  }
