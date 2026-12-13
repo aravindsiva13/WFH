@@ -1,14 +1,14 @@
 {
   "name": "wfh-approval-planner",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "private": true,
-  "description": "Zivaaq WFH Approval Planner Android wrapper",
+  "description": "Zivaaq WFH Approval Planner Android application",
   "scripts": {
     "build": "esbuild native-bridge.js --bundle --format=iife --target=es2020 --outfile=www/native-bridge.bundle.js",
     "android:add": "npx cap add android",
     "android:sync": "npx cap sync android",
     "android:open": "npx cap open android",
-    "android:patch": "node scripts/patch-android-manifest.mjs"
+    "android:patch": "node scripts/patch-android-manifest.mjs && node scripts/install-native-media.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.0.0",
