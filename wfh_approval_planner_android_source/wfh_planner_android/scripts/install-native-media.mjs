@@ -25,12 +25,12 @@ public class WFHMediaPlugin extends Plugin {
   if(future==null) future=new MediaController.Builder(getContext(),new SessionToken(getContext(),new ComponentName(getContext(),WFHPlaybackService.class))).buildAsync();
   future.addListener(()->{try{action.accept(future.get());}catch(Exception e){call.reject("Media player unavailable: "+e.getMessage());}},getActivity().getMainExecutor());
  }
- @PluginMethod public void play(PluginCall call){String track=call.getString("track","surya");boolean loop=call.getBoolean("loop",false);int res="ganesh".equals(track)?R.raw.ganesh_mantra:R.raw.surya_mantra;withController(call,p->{p.setMediaItem(MediaItem.fromUri(RawResourceDataSource.buildRawResourceUri(res)));p.setRepeatMode(loop?Player.REPEAT_MODE_ONE:Player.REPEAT_MODE_OFF);p.prepare();p.play();call.resolve(new JSObject().put("playing",true).put("track",track));});}
+ @PluginMethod public void play(PluginCall call){String track=call.getString("track","surya");boolean loop=call.getBoolean("loop",false);int res="ganesh".equals(track)?R.raw.ganesh_mantra:R.raw.surya_mantra;withController(call,p->{p.setMediaItem(MediaItem.fromUri(RawResourceDataSource.buildRawResourceUri(res)));p.setRepeatMode(loop?Player.REPEAT_MODE_ONE:Player.REPEAT_MODE_OFF);p.prepare();p.play();JSObject result=new JSObject();result.put("playing",true);result.put("track",track);call.resolve(result);});}
  @PluginMethod public void pause(PluginCall call){withController(call,p->{p.pause();call.resolve();});}
  @PluginMethod public void resume(PluginCall call){withController(call,p->{p.play();call.resolve();});}
  @PluginMethod public void stop(PluginCall call){withController(call,p->{p.stop();call.resolve();});}
  @PluginMethod public void setLoop(PluginCall call){boolean enabled=call.getBoolean("enabled",false);withController(call,p->{p.setRepeatMode(enabled?Player.REPEAT_MODE_ONE:Player.REPEAT_MODE_OFF);call.resolve();});}
- @PluginMethod public void getState(PluginCall call){withController(call,p->call.resolve(new JSObject().put("playing",p.isPlaying()).put("position",p.getCurrentPosition()).put("duration",p.getDuration())));}
+ @PluginMethod public void getState(PluginCall call){withController(call,p->{JSObject result=new JSObject();result.put("playing",p.isPlaying());result.put("position",p.getCurrentPosition());result.put("duration",p.getDuration());call.resolve(result);});}
 }
 `;
 const service = `package com.zivaaq.wfhplanner;
