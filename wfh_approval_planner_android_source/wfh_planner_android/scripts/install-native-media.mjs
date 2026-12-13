@@ -98,3 +98,46 @@ for (const [source,target] of [['surya-mantra.mp3','surya_mantra.mp3'],['ganesh-
  if (fs.existsSync(from)) fs.copyFileSync(from,path.join(raw,target));
 }
 console.log('Native Media3 service, Capacitor plugin and manifest configured. Audio files are copied when audio/surya-mantra.mp3 and audio/ganesh-mantra.mp3 are present.');
+
+
+// Aarambh solid brand mark: shared by the Android launcher and native splash screen.
+const drawable = path.join(app, 'src/main/res/drawable');
+fs.mkdirSync(drawable, { recursive: true });
+const aarambhVector = `<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="256" android:viewportHeight="256">
+    <path android:fillColor="#000000" android:pathData="M0,0h256v256h-256z"/>
+    <path android:fillColor="#E31837" android:pathData="M89,116a39,39 0,1 1,78 0z M18,139 Q128,93 238,139 Q128,113 18,139z"/>
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="5" android:strokeLineCap="round" android:pathData="M128,20L128,55 M76,42L93,71 M180,42L163,71 M42,83L77,96 M214,83L179,96 M19,119L54,119 M237,119L202,119"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M80,220 C97,202 127,191 146,177 C158,168 157,160 139,156 C127,153 122,148 129,142 C137,135 152,132 169,129 C137,130 109,136 97,146 C87,155 93,163 111,168 C123,172 126,176 116,183 C104,192 85,202 80,220Z"/>
+</vector>`;
+fs.writeFileSync(path.join(drawable, 'aarambh_brand.xml'), aarambhVector);
+
+const stylesPath = path.join(app, 'src/main/res/values/styles.xml');
+if (fs.existsSync(stylesPath)) {
+  let styles = fs.readFileSync(stylesPath, 'utf8');
+  const styleMatch = styles.match(/<style name="AppTheme\.NoActionBar"[^>]*>[\s\S]*?<\/style>/);
+  if (styleMatch) {
+    let appStyle = styleMatch[0];
+    const splashItems = `
+        <item name="android:windowSplashScreenBackground">#000000</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/aarambh_brand</item>
+        <item name="android:windowSplashScreenAnimationDuration">500</item>`;
+    if (!appStyle.includes('windowSplashScreenBackground')) {
+      appStyle = appStyle.replace('</style>', splashItems + '\\n    </style>');
+      styles = styles.replace(styleMatch[0], appStyle);
+      fs.writeFileSync(stylesPath, styles);
+    }
+  } else {
+    console.warn('AppTheme.NoActionBar not found; web splash screen remains enabled.');
+  }
+}
+
+if (xml.includes('android:label="WFH Approval Planner"')) {
+  xml = xml.replace('android:label="WFH Approval Planner"', 'android:label="Aarambh"');
+}
+if (!xml.includes('android:icon="@drawable/aarambh_brand"')) {
+  xml = xml.replace('<application', '<application android:icon="@drawable/aarambh_brand"');
+}
+fs.writeFileSync(manifestPath, xml);
+console.log('Aarambh launcher branding and native splash screen configured.');
