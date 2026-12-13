@@ -74,7 +74,7 @@ input, select, textarea { max-width: 100%; }
   .card.tight { padding: 11px 13px; }
   .task { gap: 10px; }
   .task-time { font-size: 10px; }
-  .dock { grid-template-columns: repeat(5, minmax(0, 1fr)); padding-left: 5px; padding-right: 5px; }
+  .dock { grid-template-columns: repeat(6, minmax(0, 1fr)); padding-left: 5px; padding-right: 5px; }
   .nav-btn { min-width: 0; font-size: 10px; }
   .nav-btn svg { width: 19px; height: 19px; }
   .modal-backdrop { padding: 8px; }
@@ -214,7 +214,7 @@ input, select, textarea { max-width: 100%; }
     <p class="tiny">Mantra practice can be a personal focus ritual; it cannot guarantee approval. Your work outcomes, company policy and manager's decision determine the result.</p>
    </section>
 
-   <section class="screen" id="screen-timeline">
+   <section class="screen" id="screen-schedule"><div class="kicker">Your day · Editable routine</div><h1>Schedule<span class="accent">.</span></h1><p class="sub">Add, edit, disable or remove recurring daily activities.</p><div class="card"><div class="row"><h2>Daily routine</h2><span class="tiny">Every day · IST</span></div><div id="routineList"></div><button class="btn primary full" id="addRoutine">+ Add activity</button></div></section><section class="screen" id="screen-timeline">
     <div class="kicker">Execution roadmap</div><h1>Timeline<span class="accent">.</span></h1><p class="sub">A clear sequence from building credibility to following up.</p>
     <div class="card">
      <div class="timeline-item"><div class="timeline-date">13 DEC</div><div><div class="timeline-title">Start the routine</div><div class="timeline-desc">Begin daily practice and maintain normal work quality.</div></div></div>
@@ -242,7 +242,7 @@ input, select, textarea { max-width: 100%; }
    <section class="screen" id="screen-practice">
     <div class="kicker">Daily focus</div><h1>Practice<span class="accent">.</span></h1><p class="sub">Use the routine consistently and mark each session when complete.</p>
     <div class="card">
-     <div class="row"><h3>Morning · Sunrise</h3><span class="count-pill">108 + 11</span></div>
+     <div class="row"><h3>Audio player</h3><span class="count-pill">Offline · Native</span></div><div class="mantra"><div class="kicker">Now playing</div><div class="mantra-text" id="nowPlaying">Choose a mantra to begin</div><div class="japa-controls"><button class="btn primary" id="playerPlay">Play Surya</button><button class="btn" id="playerPause">Pause</button><button class="btn" id="playerStop">Stop</button><label class="tiny"><input type="checkbox" id="audioLoop"> Loop</label></div></div><div class="row"><h3>Morning · Sunrise</h3><span class="count-pill">108 + 11</span></div>
      <div class="mantra"><div class="kicker">Surya–Budha</div><div class="mantra-text">Om Aim Sūrya-buddhavayam Namaḥ</div><div class="japa-controls"><span class="japa-count" id="count-sun">0 / 108</span><button class="btn" onclick="incrementJapa('sun',108,-1)" aria-label="Decrease Surya Budha count">−</button><button class="btn primary" onclick="incrementJapa('sun',108,1)">Count +</button><button class="btn" onclick="markTask('sun')">Mark complete</button><button class="btn ghost" onclick="listenMantra('surya')">▶ Listen</button></div></div>
      <div class="mantra"><div class="kicker">Ganesh</div><div class="mantra-text">Om Gam Ganapataye Namah</div><div class="japa-controls"><span class="japa-count" id="count-ganesh">0 / 11</span><button class="btn" onclick="incrementJapa('ganesh',11,-1)" aria-label="Decrease Ganesh count">−</button><button class="btn primary" onclick="incrementJapa('ganesh',11,1)">Count +</button><button class="btn" onclick="markTask('ganesh')">Mark complete</button><button class="btn ghost" onclick="listenMantra('ganesh')">▶ Listen</button></div></div>
      <div class="row" style="margin-top:16px"><h3>Evening · Optional</h3><span class="count-pill">11 reps</span></div>
@@ -295,10 +295,10 @@ input, select, textarea { max-width: 100%; }
     <div class="kicker">Personalise the app</div><h1>Settings<span class="accent">.</span></h1><p class="sub">Manage reminders, appearance and your local data.</p>
     <div class="card">
      <div class="section-head" style="margin-top:0"><h2>Reminders</h2><span class="tiny" id="permissionState">Not enabled</span></div>
-     <div class="field"><label for="morningTime">Surya–Budha · Morning</label><input id="morningTime" type="time" value="06:15"></div>
+     <div class="field"><label for="wakeTime">Wake-up alarm</label><input id="wakeTime" type="time" value="05:00"></div><div class="field"><label for="morningTime">Surya mantra</label><input id="morningTime" type="time" value="06:15"></div>
      <div class="field"><label for="ganeshTime">Ganesh · After morning practice</label><input id="ganeshTime" type="time" value="06:30"></div>
      <div class="field"><label for="eveningTime">Evening practice</label><input id="eveningTime" type="time" value="20:00"></div>
-     <div class="field"><label for="workTime">Workday review</label><input id="workTime" type="time" value="18:00"></div>
+     <div class="field"><label for="workTime">Evening review</label><input id="workTime" type="time" value="18:00"></div>
      <div class="field"><label for="alertMode">Reminder schedule</label><select id="alertMode"><option value="all">Daily routine + milestone alerts</option><option value="routine">Daily routine only</option><option value="milestones">Milestone alerts only</option></select></div>
      <div class="row" style="flex-wrap:wrap"><button class="btn primary" id="saveReminders">Save reminder settings</button><button class="btn" id="allowNotifications">Allow notifications</button></div>
      <p class="tiny" id="notificationInfo" style="margin:12px 0 0">Enable Android notifications to schedule daily reminders that can arrive while the app is closed.</p><p class="tiny" id="nativeNotificationStatus" aria-live="polite">Native notification setup has not been checked yet.</p><button class="btn" id="testNotification" type="button">Send test notification</button>
@@ -330,7 +330,7 @@ input, select, textarea { max-width: 100%; }
  </div>
  <nav class="dock" aria-label="Main navigation">
   <button class="nav-btn" data-screen="today" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 9h18m-13 4h4m-4 4h7"/></svg><span>Today</span></button>
-  <button class="nav-btn" data-screen="timeline"><svg viewBox="0 0 24 24"><path d="M6 4v16m0-13h12l-3 4 3 4H6"/></svg><span>Timeline</span></button>
+  <button class="nav-btn" data-screen="schedule"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 9h18"/></svg><span>Schedule</span></button><button class="nav-btn" data-screen="timeline"><svg viewBox="0 0 24 24"><path d="M6 4v16m0-13h12l-3 4 3 4H6"/></svg><span>Timeline</span></button>
   <button class="nav-btn" data-screen="practice"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M3 12h3m12 0h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><circle cx="12" cy="12" r="5"/></svg><span>Practice</span></button>
   <button class="nav-btn" data-screen="notes"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z"/><path d="M14 3v5h5M8 12h8M8 16h8"/></svg><span>Notes</span></button>
    <button class="nav-btn" data-screen="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.1l-.2.1-.3 1.8h-3.3l-.3-1.8a1.7 1.7 0 0 0-1.7-1l-.2.1-1.7.8-1.7-2.9.1-.1a1.7 1.7 0 0 0 .3-1.9L5 13.7l-1.8-.3v-3.3l1.8-.3a1.7 1.7 0 0 0 1-1.7l-.1-.2-.8-1.7L8 4.5l.1.1a1.7 1.7 0 0 0 1.9.3l.2-.1.3-1.8h3.3l.3 1.8a1.7 1.7 0 0 0 1.7 1l.2-.1 1.7-.8 1.7 2.9-.1.1a1.7 1.7 0 0 0-.3 1.9l.1.2 1.8.3v3.3l-1.8.3z"/></svg><span>Settings</span></button>
@@ -344,12 +344,12 @@ input, select, textarea { max-width: 100%; }
 <script>
 (()=>{
  const KEY='zivaaq-wfh-planner-v1';
- const defaults={schemaVersion:3,tasks:{},counters:{},notes:[],workWins:[],proposal:{status:'Preparing',days:'3 days',start:'2027-01-11',availability:'Available during normal working hours, reachable by phone and chat, and attending all required meetings.',deliverables:'Daily task updates, on-time delivery, early blocker communication, and a weekly progress summary.'},settings:{morningTime:'06:15',ganeshTime:'06:30',eveningTime:'20:00',workTime:'18:00',alertMode:'all',dark:false,motion:true,sound:true,haptics:true},fired:{}};
- let state;try{state={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};state.settings={...defaults.settings,...(state.settings||{})};if(typeof state.settings.dark!=='boolean')state.settings.dark=false;state.tasks=state.tasks||{};state.counters=state.counters||{};state.proposal={...defaults.proposal,...(state.proposal||{})};state.workWins=Array.isArray(state.workWins)?state.workWins:[];state.notes=Array.isArray(state.notes)?state.notes:[];state.fired=state.fired||{};state.schemaVersion=3}catch(e){state=JSON.parse(JSON.stringify(defaults))}
+ const defaults={schemaVersion:4,tasks:{},counters:{},notes:[],routines:[{id:'wake',title:'Wake up',time:'05:00',type:'alarm',enabled:true},{id:'surya',title:'Surya mantra',time:'05:15',type:'mantra',enabled:true},{id:'ganesh',title:'Ganesh mantra',time:'05:30',type:'mantra',enabled:true},{id:'review',title:'Evening review',time:'19:00',type:'review',enabled:true}],workWins:[],proposal:{status:'Preparing',days:'3 days',start:'2027-01-11',availability:'Available during normal working hours, reachable by phone and chat, and attending all required meetings.',deliverables:'Daily task updates, on-time delivery, early blocker communication, and a weekly progress summary.'},settings:{wakeTime:'05:00',morningTime:'05:15',ganeshTime:'05:30',eveningTime:'19:00',workTime:'19:00',alertMode:'all',dark:false,motion:true,sound:true,haptics:true},fired:{}};
+ let state;try{state={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};state.settings={...defaults.settings,...(state.settings||{})};if(typeof state.settings.dark!=='boolean')state.settings.dark=false;state.tasks=state.tasks||{};state.counters=state.counters||{};state.proposal={...defaults.proposal,...(state.proposal||{})};state.workWins=Array.isArray(state.workWins)?state.workWins:[];state.notes=Array.isArray(state.notes)?state.notes:[];state.routines=Array.isArray(state.routines)?state.routines:JSON.parse(JSON.stringify(defaults.routines));state.fired=state.fired||{};state.schemaVersion=3}catch(e){state=JSON.parse(JSON.stringify(defaults))}
  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
  const localDate=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
  const today=()=>localDate();
- const persist=()=>{try{state.schemaVersion=3;localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){toast('Storage is unavailable or full. Export a backup and clear browser space.');return false}};
+ const persist=()=>{try{state.schemaVersion=4;localStorage.setItem(KEY,JSON.stringify(state));return true}catch(e){toast('Storage is unavailable or full. Export a backup and clear browser space.');return false}};
  function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),3200)}
  function setTheme(){document.documentElement.dataset.theme=state.settings.dark?'dark':'light';$('#darkToggle').checked=!!state.settings.dark}
  function animateIn(el){
@@ -404,7 +404,7 @@ function haptic(kind='tap'){
  $('[data-note-template]').forEach(b=>b.addEventListener('click',()=>resetNoteEditor(b.dataset.noteTemplate)));
  $('#saveNote').onclick=()=>{const title=$('#noteTitle').value.trim(),body=$('#noteBody').value.trim();if(!title&&!body){toast('Write a title or some note content first.');return}const now=Date.now();if(activeNoteId){const n=state.notes.find(x=>x.id===activeNoteId);if(n){n.title=title||'Untitled note';n.body=body;n.type=activeNoteTemplate;n.updatedAt=now}}else state.notes.push({id:(crypto.randomUUID?crypto.randomUUID():String(now)),title:title||'Untitled note',body,type:activeNoteTemplate,pinned:false,createdAt:now,updatedAt:now});persist();renderNotes();$('#noteSaveState').textContent='Saved just now';toast('Note saved on this device.');activeNoteId=null;$('#cancelNoteEdit').hidden=true;};
  $('#newNote').onclick=()=>resetNoteEditor('quick');$('#cancelNoteEdit').onclick=()=>resetNoteEditor('daily');$('#noteSearch').addEventListener('input',renderNotes);resetNoteEditor('daily');renderNotes();
- function renderWins(){const host=$('#workWins');if(!host)return;host.innerHTML='';const wins=state.workWins.slice().sort((a,b)=>b.createdAt-a.createdAt);if(!wins.length){host.innerHTML='<p class="tiny">No work evidence recorded yet.</p>';return;}wins.forEach(w=>{const item=document.createElement('article');item.className='evidence-item';const meta=document.createElement('div');meta.className='meta';meta.textContent=new Date(w.createdAt).toLocaleDateString('en-IN')+' · '+w.type;const title=document.createElement('strong');title.textContent=w.title;const impact=document.createElement('p');impact.textContent=w.impact;const del=document.createElement('button');del.className='btn';del.type='button';del.textContent='Delete';del.addEventListener('click',()=>{state.workWins=state.workWins.filter(x=>x.id!==w.id);persist();renderWins()});item.append(meta,title,impact,del);host.append(item)})}
+ function renderRoutineList(){const host=$('#routineList');if(!host)return;host.innerHTML='';state.routines.forEach(r=>{const row=document.createElement('div');row.className='task';const check=document.createElement('input');check.type='checkbox';check.checked=!!r.enabled;check.addEventListener('change',()=>{r.enabled=check.checked;persist();scheduleNativeReminders().catch(()=>{});renderRoutineList()});const copy=document.createElement('div');copy.className='task-copy';const title=document.createElement('div');title.className='task-title';title.textContent=r.title;const desc=document.createElement('div');desc.className='task-desc';desc.textContent=r.type+' · '+r.time;copy.append(title,desc);const edit=document.createElement('button');edit.className='btn';edit.textContent='Edit';edit.onclick=()=>editRoutine(r.id);const del=document.createElement('button');del.className='btn danger';del.textContent='Delete';del.onclick=()=>{if(confirm('Delete this activity?')){state.routines=state.routines.filter(x=>x.id!==r.id);persist();renderRoutineList();scheduleNativeReminders().catch(()=>{})}};row.append(check,copy,edit,del);host.append(row)})}function editRoutine(id){const r=state.routines.find(x=>x.id===id);const title=prompt('Activity name',r?.title||'New activity');if(title===null)return;const time=prompt('Time (HH:MM)',r?.time||'06:00');if(time===null)return;if(!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(time)){toast('Use HH:MM 24-hour time.');return}const type=prompt('Type: alarm, mantra, exercise, work, personal or custom',r?.type||'custom')||'custom';if(r){r.title=title.trim()||r.title;r.time=time;r.type=type}else state.routines.push({id:'r'+Date.now(),title:title.trim()||'New activity',time,type,enabled:true});persist();renderRoutineList();scheduleNativeReminders().catch(()=>{});toast('Daily schedule saved.')}$('#addRoutine').onclick=()=>editRoutine(null);renderRoutineList();\nfunction renderWins(){const host=$('#workWins');if(!host)return;host.innerHTML='';const wins=state.workWins.slice().sort((a,b)=>b.createdAt-a.createdAt);if(!wins.length){host.innerHTML='<p class="tiny">No work evidence recorded yet.</p>';return;}wins.forEach(w=>{const item=document.createElement('article');item.className='evidence-item';const meta=document.createElement('div');meta.className='meta';meta.textContent=new Date(w.createdAt).toLocaleDateString('en-IN')+' · '+w.type;const title=document.createElement('strong');title.textContent=w.title;const impact=document.createElement('p');impact.textContent=w.impact;const del=document.createElement('button');del.className='btn';del.type='button';del.textContent='Delete';del.addEventListener('click',()=>{state.workWins=state.workWins.filter(x=>x.id!==w.id);persist();renderWins()});item.append(meta,title,impact,del);host.append(item)})}
  $('#saveWin').onclick=()=>{const title=$('#winTitle').value.trim(),impact=$('#winImpact').value.trim();if(!title||!impact){toast('Enter both the work win and its impact.');return;}state.workWins.push({id:(crypto.randomUUID?crypto.randomUUID():String(Date.now())),title,impact,type:$('#winType').value,createdAt:Date.now()});persist();$('#winTitle').value='';$('#winImpact').value='';renderWins();haptic('success');toast('Work evidence saved.')};
  function downloadText(filename,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
  function calendarEscape(v){return String(v).replace(/\\/g,'\\\\').replace(/,/g,'\\,').replace(/;/g,'\\;').replace(/\n/g,'\\n')}
@@ -417,7 +417,7 @@ function haptic(kind='tap'){
  $('#hapticsToggle').onchange=e=>{state.settings.haptics=e.target.checked;persist();haptic('select')};
  
  const WFH_NOTIFICATION_CHANNEL='wfh-reminders-v2';
- const WFH_REMINDER_IDS=[1101,1102,1103,1104];
+ const WFH_REMINDER_IDS=[1100,1101,1102,1103,1104];
  const WFH_MANTRA_URLS={surya:"https://youtu.be/mI5MzyG5Nvg",ganesh:"https://youtu.be/n36MrlKVIG8"};
  window.listenMantra=async function(kind){
    const url=WFH_MANTRA_URLS[kind];
@@ -431,17 +431,17 @@ function haptic(kind='tap'){
    await L.registerActionTypes({types:[{id:'wfh-mantra-actions',actions:[{id:'listen',title:'Listen now',foreground:true},{id:'open-planner',title:'Open planner',foreground:true}]}]});
  }
  function buildDailyNativeNotifications(){
-   const entries=[
+   const entries=[\n    {id:1100,setting:'wakeTime',title:'WAKE UP · Discipline alarm',body:'It is 5:00 AM. Get up, hydrate and begin your day.',url:null},
     {id:1101,setting:'morningTime',title:'Surya mantra · Morning practice',body:'108 repetitions. Tap “Listen now” to play your Surya mantra.',url:WFH_MANTRA_URLS.surya},
     {id:1102,setting:'ganeshTime',title:'Ganesh mantra · Daily practice',body:'11 repetitions. Tap “Listen now” to play your Ganesh mantra.',url:WFH_MANTRA_URLS.ganesh},
     {id:1103,setting:'eveningTime',title:'Evening mantra practice',body:'Your optional Surya mantra session is ready. Tap “Listen now” to listen.',url:WFH_MANTRA_URLS.surya},
     {id:1104,setting:'workTime',title:'WFH Planner · Workday review',body:'Review your delivery, update progress and record one work win.',url:null}
    ];
-   return entries.filter(x=>state.settings.alertMode==='all'||(state.settings.alertMode==='routine')||(state.settings.alertMode==='milestones'?false:true))
+   return entries.filter(x=>state.settings.alertMode!=='milestones')
     .map(x=>{const [hour,minute]=String(state.settings[x.setting]||'06:15').split(':').map(Number);return {
       id:x.id,title:x.title,body:x.body,channelId:WFH_NOTIFICATION_CHANNEL,
       schedule:{on:{hour,minute},repeats:true,allowWhileIdle:true},
-      actionTypeId:x.url?'wfh-mantra-actions':undefined,
+      actionTypeId:x.url?'wfh-mantra-actions':'wfh-alarm-actions',
       extra:{url:x.url||null,kind:x.id===1101?'surya':x.id===1102?'ganesh':x.id===1103?'surya-evening':'work'},
       smallIcon:'ic_stat_icon_config_sample',iconColor:'#F97316',group:'wfh-daily',autoCancel:true,foreground:true
     }});
@@ -452,9 +452,9 @@ function haptic(kind='tap'){
    const enabled=await L.areEnabled();
    if(!enabled.value)throw new Error('Android notifications are disabled.');
    await prepareNativeNotificationChannel();
-   await L.cancel({notifications:WFH_REMINDER_IDS.map(id=>({id}))});
-   const notifications=buildDailyNativeNotifications();
-   const result=await L.schedule({notifications});
+   await L.cancel({notifications:[...WFH_REMINDER_IDS,...Array.from({length:100},(_,i)=>1200+i)].map(id=>({id}))});
+   const notifications=buildDailyNativeNotifications(); const routineNotifications=(state.routines||[]).filter(x=>x.enabled).map((x,i)=>{const [hour,minute]=x.time.split(':').map(Number);return {id:1200+i,title:x.title,body:'Your scheduled activity is ready. Open WFH Planner to begin.',channelId:WFH_NOTIFICATION_CHANNEL,schedule:{on:{hour,minute},repeats:true,allowWhileIdle:true},actionTypeId:'wfh-alarm-actions',extra:{routineId:x.id},smallIcon:'ic_stat_icon_config_sample',iconColor:'#F97316',group:'wfh-daily'};});
+   const result=await L.schedule({notifications:[...notifications,...routineNotifications]});
    const pending=await L.getPending();
    $('#nativeNotificationStatus').textContent=notifications.length+' daily Android reminders scheduled ('+pending.notifications.length+' pending total).';
    if(result.warning)$('#nativeNotificationStatus').textContent+=' Android did not grant exact alarm access; timing may be delayed.';
@@ -468,7 +468,7 @@ function haptic(kind='tap'){
    const L=window.WFHNative.LocalNotifications;
    L.addListener('localNotificationActionPerformed',async event=>{
      const action=event.actionId||'tap';
-     if(action==='listen'||action==='tap')await openNotificationMantra(event.notification);
+     if(action==='listen'||action==='tap')await openNotificationMantra(event.notification); if(action==='snooze'){const n=event.notification||{},key='snooze:'+localDate()+':'+(n.id||'alarm'),used=Number(state.fired[key]||0),limit=Number(state.settings.snoozeLimit??2);if(used>=limit){toast('Snooze limit reached.');return;}state.fired[key]=used+1;persist();await L.schedule({notifications:[{id:19100+(Number(n.id)||0),title:n.title||'WFH Planner alarm',body:'Snoozed reminder · time to begin.',schedule:{at:new Date(Date.now()+5*60*1000)},channelId:WFH_NOTIFICATION_CHANNEL,smallIcon:'ic_stat_icon_config_sample',iconColor:'#F97316'}]});}
    });
    L.addListener('localNotificationReceived',event=>{
      const kind=event.extra?.kind||'';
@@ -542,7 +542,7 @@ async function requestPermission(){
 
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkReminders()});
  $('#modalSnooze').onclick=()=>{clearTimeout(snoozeTimer);$('#modal').classList.remove('open');const reminder=activeReminder||{title:'WFH planner reminder',body:'Return to your planned task.'};snoozeTimer=setTimeout(()=>notify('Reminder · '+reminder.title,reminder.body),600000);toast('Snoozed for 10 minutes while this page remains open.')};
- $('#listenReminder').onclick=()=>{if(activeReminder?.kind)listenMantra(activeReminder.kind)};$('#modalDone').onclick=$('#closeModal').onclick=()=>$('#modal').classList.remove('open');
+ $('#listenReminder').onclick=()=>{if(activeReminder?.kind)listenMantra(activeReminder.kind)};$('#playerPlay').onclick=()=>{const k=window.currentMantra||'surya';listenMantra(k);$('#nowPlaying').textContent=k==='ganesh'?'Ganesh mantra':'Surya mantra'};$('#playerPause').onclick=()=>window.WFHNative?.Media?.pause().catch(()=>{});$('#playerStop').onclick=()=>{window.WFHNative?.Media?.stop().catch(()=>{});$('#nowPlaying').textContent='Playback stopped'};$('#audioLoop').onchange=e=>{state.settings.audioLoop=e.target.checked;persist();window.WFHNative?.Media?.setLoop({enabled:e.target.checked}).catch(()=>{})};const baseListen=window.listenMantra;window.listenMantra=async k=>{window.currentMantra=k;$('#nowPlaying').textContent=k==='ganesh'?'Ganesh mantra':'Surya mantra';return baseListen(k)};$('#modalDone').onclick=$('#closeModal').onclick=()=>$('#modal').classList.remove('open');
  $('#modal').addEventListener('click',e=>{if(e.target===$('#modal'))$('#modal').classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('open')});
  $('#exportData').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='wfh-planner-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Backup exported.')};
  $('#importData').onclick=()=>$('#importFile').click();
@@ -556,7 +556,7 @@ async function requestPermission(){
  if('serviceWorker' in navigator && location.protocol.startsWith('http')){navigator.serviceWorker.register('./sw.js').then(()=>{$('#pwaStatus').textContent='Offline app shell enabled. Background alerts still require a configured push service.'}).catch(()=>{$('#pwaStatus').textContent='Offline installation could not be enabled on this host.'})}
 
  if(location.hash&&$('#screen-'+location.hash.slice(1)))openScreen(location.hash.slice(1),{fromPop:true});else history.replaceState({screen:'today'},'','#today');
- loadSettings();updateTaskUI();updateStats();renderWins();renderNotes();scheduleLoop();if(window.WFHNative?.isNative){prepareNativeNotificationChannel().then(()=>scheduleNativeReminders()).catch(e=>console.warn('Native reminders awaiting permission',e));}setInterval(updateStats,30000);
+ loadSettings();updateTaskUI();updateStats();renderWins();renderNotes();renderRoutineList();scheduleLoop();if(window.WFHNative?.isNative){prepareNativeNotificationChannel().then(()=>scheduleNativeReminders()).catch(e=>console.warn('Native reminders awaiting permission',e));}setInterval(updateStats,30000);
 })();
 </script>
 </body>
