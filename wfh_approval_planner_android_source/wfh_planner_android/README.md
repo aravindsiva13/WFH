@@ -1,4 +1,4 @@
-# WFH Approval Planner — Android APK project
+# WFH Approval Planner — Android APK project v1.8
 
 This is the Capacitor Android wrapper for the existing WFH Approval Planner v1.7. The app's HTML is bundled locally in `www/`; it does not need Netlify or another website host to run as an Android app.
 
@@ -54,3 +54,33 @@ The workflow creates a **debug APK** for direct personal installation. For Play 
 ### Build dependency mirror
 
 The GitHub Actions workflow adds Google's Maven Central mirror (https://maven-central.storage-download.googleapis.com/maven2/) before the standard Maven Central repository. This is a fallback for transient HTTP 429 rate limits from Maven Central during Gradle dependency resolution.
+
+## v1.8 discipline, notes and mantra player
+
+The current web application includes the illustrated offline Notes workspace (daily plan, gratitude, reflection, ideas and quick note templates), searchable and pinnable notes, local backup support, and an editable daily schedule.
+
+Default daily schedule (Asia/Kolkata):
+- 05:00 — Wake-up alarm
+- 05:15 — Surya mantra
+- 05:30 — Ganesh mantra
+- 19:00 — Evening review
+
+Schedule items can be added, edited, disabled and deleted in the Schedule tab. The discipline reminder settings include a configurable snooze allowance (default two snoozes, five minutes each). Dismissing a reminder never marks a practice complete.
+
+### Required audio files before Android build
+
+Extract `wfh-planner-audio-assets.zip` into the project root so the following paths exist:
+- `audio/surya-mantra.mp3`
+- `audio/ganesh-mantra.mp3`
+
+The Android native patch script installs a Media3 ExoPlayer + MediaSession foreground playback service and registers the Capacitor `WFHMedia` plugin. It copies the two MP3 files into Android raw resources. The workflow checks that both resources exist before compiling. Without these user-provided files, the APK build intentionally stops rather than producing a broken offline player.
+
+### Build and validation
+
+1. Extract the two audio files into the `audio/` folder as described above.
+2. Push the files to the repository (GitHub web upload is fine).
+3. Open Actions → Build Android APK → Run workflow.
+4. Download `wfh-planner-debug-apk` only after the workflow succeeds.
+5. Test exact alarm permission, 05:00 alert, two 5-minute snoozes, screen-locked audio, notification controls, loop, manual counters, and notes on a physical Android device.
+
+Android exact-alarm delivery, full-screen alarm presentation, and background playback remain subject to the OS permissions, manufacturer battery policies, and device testing. The MediaSession notification provides system media controls while the foreground media service is active.
