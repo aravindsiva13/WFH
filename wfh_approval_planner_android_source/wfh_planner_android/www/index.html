@@ -369,6 +369,7 @@ function haptic(kind='tap'){
 }
 
  function openScreen(name,opts={}){if(!$('#screen-'+name))return;$$('.screen').forEach(s=>s.classList.toggle('active',s.id==='screen-'+name));$$('.nav-btn').forEach(b=>{if(b.dataset.screen===name)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});const screen=$('#screen-'+name);animateIn(screen);$('.app-scroll').scrollTo({top:0,behavior:state.settings.motion?'smooth':'auto'});if(!opts.fromPop){const url='#'+name;if(location.hash!==url)history.pushState({screen:name},'',url)}}
+ window.openScreen=openScreen;
  $$('[data-screen]').forEach(b=>b.addEventListener('click',()=>openScreen(b.dataset.screen)));
  window.addEventListener('popstate',()=>{const name=(location.hash||'#today').slice(1);openScreen($('#screen-'+name)?name:'today',{fromPop:true})});
  $('#quickSettings').onclick=()=>openScreen('settings');
